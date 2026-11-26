@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>ড্যাশবোর্ড – ফিজিও কেয়ার</title>
+<link rel="stylesheet" href="/assets/css/app.css"/>
+<style>body{background:#f4fafb}.pt{background:var(--navy);color:#fff;padding:12px 4%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}.pt b{flex:1}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 4% 0}.tabs .btn.on{background:var(--teal2);color:#fff;border-color:var(--teal2)}#pc{padding:16px 4% 60px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--ice);color:var(--navy);white-space:nowrap}
+td select{width:auto;padding:4px 8px;font-size:.85rem}.bdg{border-radius:8px;padding:2px 9px;font-size:.82rem}.g{background:#d9f5e3;color:#14703e}.y{background:#fff3c4;color:#7a5b00}.r{background:#fde0e0;color:#9b1c1c}
+.kp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0}.kp div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kp b{display:block;font-size:1.4rem;color:var(--navy)}.kp span{color:var(--muted);font-size:.88rem}</style></head>
+<body><div class="pt"><b id="who">...</b><a class="btn sm" href="/">🏠 সাইট</a><button class="btn sm" id="out" type="button">লগআউট</button></div><div class="tabs" id="tabs"></div><div id="pc">লোড হচ্ছে...</div>
+<script type="module">
+import { sb, esc, toast } from '/assets/js/supabase.js'; import { myProfile, ROLE_BN } from '/assets/js/auth.js';
+const $ = (i) => document.getElementById(i);
+const me = await myProfile();
+if (!me || me.status !== 'active') { await sb.auth.signOut(); location.href = '/login.html'; }
+$('who').textContent = `${me.full_name || ''} (${ROLE_BN[me.role]})`;
+$('out').onclick = async () => { await sb.auth.signOut(); location.href = '/'; };
+const admin = ['super_admin', 'owner'].includes(me.role), mgr = me.role === 'branch_manager', front = mgr || me.role === 'receptionist';
+const { data: branches } = await sb.from('branches').select('id,name').order('sort'); const bn = Object.fromEntries((branches || []).map((b) => [b.id, b.name]));
+const tab = (box, head, rows) => { const t = document.createElement('div'); t.className = 'tw'; t.innerHTML = `<table><thead><tr>${head.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody></tbody></table>`; rows.forEach((r) => { const tr = document.createElement('tr'); r.forEach((c) => { const td = document.createElement('td'); typeof c === 'string' ? (td.innerHTML = c) : td.appendChild(c); tr.appendChild(td); }); t.querySelector('tbody').appendChild(tr); }); box.appendChild(t); };
+const el = (tag, props = {}, html = '') => Object.assign(document.createElement(tag), props, html ? { innerHTML: html } : {});
+const stBadge = (s) => `<span class="bdg ${s === 'active' ? 'g' : s === 'blocked' ? 'r' : 'y'}">${{ active: 'চালু', pending: 'অপেক্ষমাণ', blocked: 'বন্ধ' }[s]}</span>`;
+
+/* ---- tabs ---- */
+function profileTab(box) {
+  box.innerHTML = `<div class="kp"><div><b>${esc(ROLE_BN[me.role])}</b><span>ভূমিকা</span></div><div><b>${esc(bn[me.branch_id] || 'সব সেন্টার')}</b><span>সেন্টার</span></div><div><b>${esc(me.phone || me.email || '')}</b><span>লগইন</span></div></div>
+  ${admin || front ? '' : '<div class="card" style="margin-bottom:14px"><h3>আপনার কাজের পাতা</h3><p>আপনার ভূমিকার জন্য ড্যাশবোর্ড (রোগী/সেশন/ডিউটি) পরের ধাপে (Phase 6–7) যুক্ত হবে। এখন লগইন ও প্রোফাইল চালু আছে।</p></div>'}
+  <div class="card" style="max-width:420px"><h3>🔒 পাসওয়ার্ড বদল</h3><input id="np" type="password" minlength="6" placeholder="নতুন পাসওয়ার্ড (৬+ অক্ষর)" style="margin:8px 0"/><button class="btn b2 sm" id="npb" type="button">পরিবর্তন করুন</button></div>`;
+  $('npb').onclick = async () => { const v = $('np').value; if (v.length < 6) return toast('কমপক্ষে ৬ অক্ষর'); const { error } = await sb.auth.updateUser({ password: v }); toast(error ? 'বদল হয়নি: ' + error.message : '✅ পাসওয়ার্ড বদলেছে'); if (!error) $('np').value = ''; };
+}
+async function usersTab(box) {
+  box.textContent = 'লোড হচ্ছে...';
+  const { data, error } = await sb.from('profiles').select('*').order('created_at', { ascending: false });
+  if (error) { box.textContent = 'লোড করা যায়নি: ' + error.message; return; }
+  const roles = admin ? Object.keys(ROLE_BN) : ['patient', 'physiotherapist'];
+  box.innerHTML = `<p class="sub">অপেক্ষমাণ অ্যাকাউন্ট দেখে অনুমোদন করুন। ${admin ? 'ভূমিকা ও সেন্টার এখান থেকেই ঠিক করুন।' : ''}</p>`;
+  tab(box, ['নাম', 'যোগাযোগ', 'ভূমিকা', 'সেন্টার', 'অবস্থা', ''], data.filter((u) => u.id !== me.id).map((u) => {
+    const rs = el('select'), bs = el('select'), x = u.extra || {};
+    rs.innerHTML = roles.map((r) => `<option value="${r}"${u.role === r ? ' selected' : ''}>${ROLE_BN[r]}</option>`).join('');
+    bs.innerHTML = `<option value="">—</option>` + (branches || []).map((b) => `<option value="${b.id}"${u.branch_id === b.id ? ' selected' : ''}>${esc(b.name)}</option>`).join('');
+    if (!admin) { rs.disabled = true; bs.disabled = true; }
+    const act = el('span'); const mk = (label, st, cls) => { const b = el('button', { type: 'button', className: 'btn sm ' + cls }, label); b.onclick = async () => {
+        const upd = { status: st }; if (admin) { upd.role = rs.value; upd.branch_id = bs.value || null; }
+        if (admin && st === 'active' && !upd.branch_id && !['super_admin', 'owner', 'accountant'].includes(upd.role)) return toast('এই ভূমিকার জন্য সেন্টার বেছে নিন');
+        const { error: e } = await sb.from('profiles').update(upd).eq('id', u.id); toast(e ? 'হয়নি: ' + e.message : '✅ সংরক্ষিত'); if (!e) usersTab(box); }; return b; };
+    act.append(mk(u.status === 'active' ? 'সংরক্ষণ' : 'অনুমোদন', 'active', 'b2'), ' ', u.status === 'blocked' ? '' : mk('বন্ধ', 'blocked', ''));
+    return [`<b>${esc(u.full_name)}</b>${x.qualification ? `<br/><small>${esc(x.qualification)}</small>` : ''}${x.nid ? `<br/><small>NID: ${esc(x.nid)}</small>` : ''}`, esc(u.phone || u.email || ''), rs, bs, stBadge(u.status), act];
+  }));
+}
+async function requestsTab(box) {
+  box.textContent = 'লোড হচ্ছে...';
+  const { data, error } = await sb.from('appointment_requests').select('*').order('created_at', { ascending: false }).limit(200);
+  if (error) { box.textContent = 'লোড করা যায়নি: ' + error.message; return; }
+  box.innerHTML = '<p class="sub">ওয়েবসাইট থেকে আসা অ্যাপয়েন্টমেন্ট অনুরোধ। ফোন/হোয়াটসঅ্যাপে নিশ্চিত করে অবস্থা বদলান।</p>';
+  const ST = { pending: 'অপেক্ষমাণ', confirmed: 'নিশ্চিত', done: 'সম্পন্ন', rejected: 'বাতিল' };
+  tab(box, ['তারিখ', 'রোগী', 'সেন্টার', 'সমস্যা', 'অবস্থা'], data.map((r) => {
+    const s = el('select'); s.innerHTML = Object.entries(ST).map(([k, v]) => `<option value="${k}"${r.status === k ? ' selected' : ''}>${v}</option>`).join('');
+    s.onchange = async () => { const { error: e } = await sb.from('appointment_requests').update({ status: s.value }).eq('id', r.id); toast(e ? 'হয়নি' : '✅ সংরক্ষিত'); };
+    return [`${esc(r.preferred_date)}<br/><b>${esc(r.preferred_time || '')}</b>`, `<b>${esc(r.name)}</b><br/><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a> · <a target="_blank" rel="noopener" href="https://wa.me/88${esc(r.phone)}">WhatsApp</a>`, esc(bn[r.branch_id] || ''), esc(r.problem || ''), s];
+  }));
+}
+const T = [['আমার প্রোফাইল', profileTab]];
+if (admin || mgr) T.unshift(['ইউজার ও অনুমোদন', usersTab]);
+if (admin || front) T.splice(admin || mgr ? 1 : 0, 0, ['অ্যাপয়েন্টমেন্ট অনুরোধ', requestsTab]);
+const tb = $('tabs'); T.forEach((t, i) => { const b = el('button', { type: 'button', className: 'btn' }, t[0]); b.onclick = () => sel(i); tb.appendChild(b); });
+function sel(i) { [...tb.children].forEach((x, k) => x.classList.toggle('on', k === i)); const box = $('pc'); box.textContent = ''; T[i][1](box); }
+sel(0);
+</script></body></html>
