@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>লগইন – ফিজিও কেয়ার</title>
+<link rel="stylesheet" href="/assets/css/app.css"/>
+<style>body{background:linear-gradient(180deg,var(--ice),#fafdfe);min-height:100vh;display:grid;place-items:center;padding:16px}.box{width:min(480px,100%);background:#fff;border-radius:24px;padding:26px;box-shadow:var(--sh)}
+.tabs{display:flex;gap:6px;background:var(--ice);border-radius:12px;padding:4px;margin:10px 0 14px}.tabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}.tabs button.on{background:var(--navy);color:#fff}
+form{display:grid;gap:10px}.msg{border-radius:10px;padding:9px 12px;font-weight:600;font-size:.92rem}.err{background:#fde0e0;color:#9b1c1c}.ok{background:#d9f5e3;color:#14703e}</style></head>
+<body><div class="box"><h2 style="text-align:center;color:var(--navy)">🩺 ফিজিও কেয়ার বাংলাদেশ</h2>
+<div class="tabs"><button id="tL" class="on" type="button">🔑 লগইন</button><button id="tS" type="button">📝 রেজিস্ট্রেশন</button></div>
+<form id="fL"><label>মোবাইল নম্বর বা ইমেইল<input id="l_id" autocomplete="username" required/></label><label>পাসওয়ার্ড<input id="l_pw" type="password" autocomplete="current-password" required/></label><div id="l_m"></div><button class="btn b1" id="l_go" type="submit">লগইন করুন</button></form>
+<form id="fS" hidden><label>আমি<select id="s_t"><option value="patient">রোগী</option><option value="physiotherapist">থেরাপিস্ট</option></select></label>
+<label>নাম<input id="s_n" required minlength="2" maxlength="60"/></label><label>মোবাইল (১১ ডিজিট)<input id="s_p" inputmode="tel" required placeholder="01XXXXXXXXX"/></label>
+<label>সেন্টার<select id="s_b" required></select></label>
+<div id="s_th" hidden style="display:none;gap:10px"><label>NID / আইডি নম্বর<input id="s_nid"/></label><label>ঠিকানা<input id="s_ad"/></label><label>যোগ্যতা (BPT/MPT)<input id="s_q"/></label></div>
+<label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input id="s_pw" type="password" minlength="6" required autocomplete="new-password"/></label><div id="s_m"></div><button class="btn b2" id="s_go" type="submit">রেজিস্ট্রেশন জমা দিন</button>
+<p style="font-size:.85rem;color:var(--muted)">জমা দেওয়ার পর সেন্টার/অ্যাডমিন অনুমোদন করলে লগইন করতে পারবেন।</p></form>
+<p style="text-align:center;margin-top:12px"><a href="/" style="color:var(--teal2);font-weight:600">← হোমে ফিরুন</a></p></div>
+<script type="module">
+import { sb, esc } from '/assets/js/supabase.js'; import { toEmail, normPhone, myProfile } from '/assets/js/auth.js';
+const $ = (i) => document.getElementById(i), say = (id, t, c) => ($(id).innerHTML = t ? `<div class="msg ${c}">${esc(t)}</div>` : '');
+const tab = (s) => { $('fL').hidden = s; $('fS').hidden = !s; $('tL').classList.toggle('on', !s); $('tS').classList.toggle('on', s); };
+$('tL').onclick = () => tab(false); $('tS').onclick = () => tab(true); if (location.search.includes('tab=signup')) tab(true);
+$('s_t').onchange = () => { const th = $('s_t').value === 'physiotherapist'; $('s_th').hidden = !th; $('s_th').style.display = th ? 'grid' : 'none'; };
+const { data: br } = await sb.from('branches').select('id,name').order('sort'); $('s_b').innerHTML = (br || []).map((b) => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
+if (await myProfile()) location.href = '/portal.html';
+
+$('fL').onsubmit = async (e) => { e.preventDefault(); say('l_m', '', ''); const b = $('l_go'); b.disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: toEmail($('l_id').value), password: $('l_pw').value });
+  if (error) { b.disabled = false; return say('l_m', 'মোবাইল/ইমেইল বা পাসওয়ার্ড ভুল।', 'err'); }
+  const p = await myProfile();
+  if (!p || p.status !== 'active') { await sb.auth.signOut(); b.disabled = false; return say('l_m', p && p.status === 'blocked' ? 'এই অ্যাকাউন্ট বন্ধ আছে।' : 'আপনার অ্যাকাউন্ট এখনো অনুমোদিত হয়নি।', 'err'); }
+  location.href = '/portal.html'; };
+
+$('fS').onsubmit = async (e) => { e.preventDefault(); say('s_m', '', ''); const phone = normPhone($('s_p').value);
+  if (!/^01\d{9}$/.test(phone)) return say('s_m', 'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।', 'err');
+  const b = $('s_go'); b.disabled = true;
+  const { error } = await sb.auth.signUp({ email: toEmail(phone), password: $('s_pw').value, options: { data: { signup_type: $('s_t').value, full_name: $('s_n').value.trim(), phone, branch_id: $('s_b').value, nid: $('s_nid').value, address: $('s_ad').value, qualification: $('s_q').value } } });
+  b.disabled = false;
+  if (error) return say('s_m', /registered|already/i.test(error.message) ? 'এই মোবাইল দিয়ে আগেই অ্যাকাউন্ট আছে।' : 'রেজিস্ট্রেশন হয়নি: ' + error.message, 'err');
+  await sb.auth.signOut(); $('fS').reset(); say('s_m', 'রেজিস্ট্রেশন জমা হয়েছে। অনুমোদনের পর লগইন করতে পারবেন।', 'ok'); };
+</script></body></html>
