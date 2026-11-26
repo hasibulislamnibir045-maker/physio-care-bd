@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#0b3a5b"/>
+<title>ফিজিও কেয়ার বাংলাদেশ</title>
+<meta name="description" content="আধুনিক ফিজিওথেরাপি ও পুনর্বাসন কেন্দ্র — ফরিদপুর"/>
+<link rel="stylesheet" href="/assets/css/app.css"/>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/" id="brand">ফিজিও কেয়ার</a>
+  <nav class="menu"><a href="#about">পরিচিতি</a><a href="#machines">মেশিন</a><a href="#centres">সেন্টার</a><a href="#team">থেরাপিস্ট</a><a href="#videos">ভিডিও</a><a href="#reviews">রিভিউ</a>
+    <a class="btn b2 sm" href="#book">📅 অ্যাপয়েন্টমেন্ট</a><button class="btn sm" id="theme" type="button">🌙</button></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <span class="chip" id="hChip"></span><h1 id="hTitle">...</h1><p id="hText"></p>
+  <div class="cta"><a class="btn b2" href="#book">📅 অ্যাপয়েন্টমেন্ট নিন</a><a class="btn b3" id="waBtn" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপ</a></div>
+</div></section>
+
+<section id="about"><div class="wrap"><h2 class="h2">আমাদের সম্পর্কে</h2><p class="sub" id="aText"></p><div class="grid" id="svc"><div class="skel"></div></div></div></section>
+<section class="alt" id="machines"><div class="wrap"><h2 class="h2">আমাদের মেশিন ও ব্যবহারবিধি</h2><p class="sub">মেশিনভিত্তিক থেরাপি শুধু থেরাপিস্টের তত্ত্বাবধানে দেওয়া হয়।</p><div class="grid" id="mg"></div></div></section>
+<section id="centres"><div class="wrap"><h2 class="h2">আমাদের সেন্টার</h2><p class="sub">ঠিকানা, সময় ও ম্যাপ।</p><div class="grid" id="cg"></div></div></section>
+<section class="alt" id="team"><div class="wrap"><h2 class="h2">আমাদের থেরাপিস্ট</h2><div class="grid" id="tg"></div></div></section>
+<section id="videos"><div class="wrap"><h2 class="h2">ভিডিও</h2><div class="grid" id="vg"></div></div></section>
+<section class="alt" id="gallery"><div class="wrap"><h2 class="h2">গ্যালারি</h2><div class="gal" id="gl"></div></div></section>
+<section id="reviews"><div class="wrap"><h2 class="h2">রোগীদের মতামত</h2><div class="grid" id="rg"></div></div></section>
+
+<section class="alt" id="book"><div class="wrap"><h2 class="h2">অ্যাপয়েন্টমেন্ট নিন</h2>
+  <p class="sub">ফি চেম্বারে এসে দিবেন। অনুরোধ পাঠালে আমরা ফোন/হোয়াটসঅ্যাপে নিশ্চিত করব।</p>
+  <form class="f" id="bf" autocomplete="off">
+    <label>নাম<input id="b_name" required minlength="2" maxlength="60"/></label>
+    <label>মোবাইল<input id="b_phone" inputmode="tel" required placeholder="01XXXXXXXXX"/></label>
+    <label>সেন্টার<select id="b_branch" required></select></label>
+    <label>তারিখ<input id="b_date" type="date" required/></label>
+    <label>পছন্দের সময়<input id="b_time" type="time"/></label>
+    <label>সমস্যা (সংক্ষেপে)<textarea id="b_prob" rows="2" maxlength="200"></textarea></label>
+    <input id="b_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"/>
+    <button class="btn b2" id="b_go" type="submit">অনুরোধ পাঠান</button>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap fg"><div><h3 id="fN"></h3><p id="fT"></p></div><div><h3>যোগাযোগ</h3><p id="fC"></p></div></div></footer>
+
+<script type="module">
+import { sb, esc, safeUrl, toast } from '/assets/js/supabase.js';
+const $ = (i) => document.getElementById(i);
+const h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
+
+/* theme */
+const root = document.documentElement;
+root.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+$('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); };
+
+/* data helpers */
+async function get(table, q = (x) => x) {
+  const { data, error } = await q(sb.from(table).select('*'));
+  if (error) { console.error(table, error.message); return []; }
+  return data;
+}
+const ytId = (u) => (String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1] || '';
+function embed(u) {
+  const y = ytId(u); if (y) return `https://www.youtube-nocookie.com/embed/${y}?autoplay=1&rel=0`;
+  if (/facebook\.com|fb\.watch/.test(u)) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&autoplay=true`;
+  return '';
+}
+function play(v) {
+  const s = embed(v.url);
+  if (/\.(mp4|webm)(\?|$)/i.test(v.url)) { /* direct file */ }
+  else if (!s) { window.open(safeUrl(v.url), '_blank', 'noopener'); return; }
+  const m = h(`<div class="ov"><div class="vbox">${s ? `<iframe src="${esc(s)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>` : `<video src="${esc(safeUrl(v.url))}" controls autoplay playsinline></video>`}</div></div>`);
+  m.onclick = (e) => { if (e.target === m) m.remove(); };
+  document.body.appendChild(m);
+}
+
+/* load everything in parallel */
+const [settings, branches, services, machines, team, videos, gallery, reviews] = await Promise.all([
+  get('site_settings'), get('branches', (x) => x.order('sort')), get('services', (x) => x.order('sort')),
+  get('machines', (x) => x.order('sort')), get('team_members', (x) => x.order('sort')), get('videos', (x) => x.order('sort')),
+  get('gallery', (x) => x.order('sort')), get('testimonials', (x) => x.order('created_at', { ascending: false }).limit(30))
+]);
+const S = Object.fromEntries(settings.map((r) => [r.key, r.value]));
+const site = S.site || {}, hero = S.hero || {}, about = S.about || {};
+
+document.title = site.name || document.title;
+$('brand').textContent = site.name || 'ফিজিও কেয়ার';
+$('hChip').textContent = hero.chip || ''; $('hTitle').textContent = hero.title || ''; $('hText').textContent = hero.text || '';
+$('aText').textContent = about.text || '';
+const wa = (m) => `https://wa.me/${String(site.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(m || '')}`;
+$('waBtn').href = wa('আসসালামু আলাইকুম, অ্যাপয়েন্টমেন্ট নিতে চাই।');
+$('fN').textContent = site.name || ''; $('fT').textContent = site.footer || '';
+$('fC').textContent = `ইমেইল: ${site.email || ''}`;
+
+$('svc').innerHTML = services.map((s) => `<div class="card"><div class="ico">${esc(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p></div>`).join('');
+$('mg').innerHTML = machines.map((m) => `<div class="card mc"><div class="mi">${safeUrl(m.image_url) ? `<img src="${esc(m.image_url)}" alt="${esc(m.name)}" loading="lazy"/>` : '⚙️'}</div><div class="mb"><h3>${esc(m.name)}</h3><p>${esc(m.usage)}</p><ul>${(m.rules || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div></div>`).join('');
+
+$('cg').innerHTML = branches.map((b) => {
+  const emb = /^https:\/\/www\.google\.com\/maps\/embed/.test(b.map_embed || '') ? b.map_embed : `https://www.google.com/maps?q=${encodeURIComponent(b.address || b.name)}&output=embed`;
+  const dir = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address || b.name)}`;
+  return `<div class="card"><h3>${b.is_head_office ? '🏢 ' : '📍 '}${esc(b.name)}</h3><p>${esc(b.address)}</p>${b.hours ? `<p>🕘 ${esc(b.hours)}</p>` : ''}
+  <iframe class="cmap" loading="lazy" src="${esc(emb)}" title="${esc(b.name)}"></iframe>
+  <div class="row2">${b.phone ? `<a class="btn sm" href="tel:${esc(b.phone)}">📞 কল</a>` : ''}<a class="btn sm" href="${esc(dir)}" target="_blank" rel="noopener">🧭 দিকনির্দেশ</a></div></div>`;
+}).join('');
+
+$('tg').innerHTML = team.map((t) => `<div class="card person"><div class="tp">${safeUrl(t.photo_url) ? `<img src="${esc(t.photo_url)}" alt="${esc(t.name)}" loading="lazy"/>` : '👨‍⚕️'}</div><h3>${esc(t.name)}</h3><small>${esc(t.designation || t.qualification || '')}</small></div>`).join('');
+if (!team.length) $('team').hidden = true;
+
+videos.forEach((v) => {
+  const th = safeUrl(v.thumb_url) || (ytId(v.url) ? `https://img.youtube.com/vi/${ytId(v.url)}/hqdefault.jpg` : '');
+  const el = h(`<div class="card mc" style="cursor:pointer"><div class="mi">${th ? `<img src="${esc(th)}" alt="" loading="lazy"/>` : '🎬'}<span class="pl">▶</span></div><div class="mb"><h3>${esc(v.title)}</h3></div></div>`);
+  el.onclick = () => play(v); $('vg').appendChild(el);
+});
+if (!videos.length) $('videos').hidden = true;
+
+$('gl').innerHTML = gallery.map((g) => `<img src="${esc(g.image_url)}" alt="${esc(g.caption || '')}" loading="lazy"/>`).join('');
+$('gl').onclick = (e) => { if (e.target.tagName !== 'IMG') return; const m = h(`<div class="ov"><img src="${esc(e.target.src)}" style="max-width:96%;max-height:92vh;border-radius:14px" alt=""/></div>`); m.onclick = () => m.remove(); document.body.appendChild(m); };
+if (!gallery.length) $('gallery').hidden = true;
+
+$('rg').innerHTML = reviews.map((r) => `<div class="card"><div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div><p style="font-style:italic;margin:6px 0">“${esc(r.body)}”</p><b>${esc(r.name)}</b></div>`).join('');
+if (!reviews.length) $('reviews').hidden = true;
+
+/* booking */
+const today = new Date(Date.now() + 6 * 36e5).toISOString().slice(0, 10); /* Asia/Dhaka (UTC+6) */
+$('b_date').min = today; $('b_date').value = today;
+$('b_branch').innerHTML = branches.map((b) => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
+const normPhone = (p) => { let d = String(p).replace(/\D/g, ''); if (d.startsWith('880')) d = d.slice(2); return d; };
+
+$('bf').onsubmit = async (e) => {
+  e.preventDefault();
+  if ($('b_hp').value) return;                                   /* honeypot: bots fill this */
+  const phone = normPhone($('b_phone').value);
+  if (!/^01\d{9}$/.test(phone)) return toast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন');
+  const btn = $('b_go'); btn.disabled = true; btn.textContent = 'পাঠানো হচ্ছে...';
+  const row = { branch_id: $('b_branch').value, name: $('b_name').value.trim(), phone, preferred_date: $('b_date').value, preferred_time: $('b_time').value || null, problem: $('b_prob').value.trim() || null };
+  const { error } = await sb.from('appointment_requests').insert(row);
+  btn.disabled = false; btn.textContent = 'অনুরোধ পাঠান';
+  if (error) { console.error(error.message); return toast('পাঠানো যায়নি। আবার চেষ্টা করুন বা হোয়াটসঅ্যাপে জানান।'); }
+  $('bf').reset(); $('b_date').value = today;
+  const m = h(`<div class="ov"><div class="card" style="max-width:420px;text-align:center"><h3>✅ অনুরোধ জমা হয়েছে</h3><p style="margin:8px 0 14px">আমরা শীঘ্রই নিশ্চিত করব। দ্রুত জানতে হোয়াটসঅ্যাপে মেসেজ দিন।</p><a class="btn b3" target="_blank" rel="noopener" href="${esc(wa(`আসসালামু আলাইকুম, আমি ${row.name}। ${row.preferred_date} তারিখে অ্যাপয়েন্টমেন্টের অনুরোধ করেছি।`))}">💬 হোয়াটসঅ্যাপ</a> <button class="btn" type="button">বন্ধ</button></div></div>`);
+  m.querySelector('button').onclick = () => m.remove(); document.body.appendChild(m);
+};
+</script>
+</body>
+</html>
