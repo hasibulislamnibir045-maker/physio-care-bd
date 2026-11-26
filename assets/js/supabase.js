@@ -5,8 +5,8 @@
 // ============================================================
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
 
-export const SUPABASE_URL = 'https://YOUR-PROJECT-REF.supabase.co';
-export const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+export const SUPABASE_URL = 'https://coqoqoxomjmvsbvkbgph.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_-0nPtEJ97cesIWNtkLUcgQ_afx9gjGg';
 
 export const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
