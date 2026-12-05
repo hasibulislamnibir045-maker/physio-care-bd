@@ -33,7 +33,7 @@
         await PC.loadMe(); shell();
       } finally { b.disabled = false; }
     }, b = h('button', {class: 'btn b1', type: 'button', onclick: go}, 'লগইন');
-    w.onkeydown = e => e.key === 'Enter' && go();
+    w.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
     app.replaceChildren(h('div', {class: 'login'}, h('div', {class: 'card lbox'},
       h('div', {class: 'logo'}, '🩺'), h('h2', {}, (PC.site.siteName || '') + ' – পোর্টাল'), p, w, b,
       h('button', {class: 'btn', type: 'button', onclick: registerView}, 'নতুন রেজিস্ট্রেশন'),
