@@ -18,9 +18,17 @@
 
   /* ---------- লগইন ---------- */
   function loginView() {
-    const p = h('input', {placeholder: 'মোবাইল নম্বর বা ইমেইল', autocomplete: 'username'}), w = h('input', {type: 'password', placeholder: 'পাসওয়ার্ড', autocomplete: 'current-password'});
-    const go = async () => {
-      if (!p.value.trim() || !w.value) return alert('মোবাইল ও পাসওয়ার্ড দিন');
+    const p = h('input', {name: 'login', placeholder: 'মোবাইল নম্বর বা ইমেইল', autocomplete: 'username'});
+    const w = h('input', {name: 'password', type: 'password', placeholder: 'পাসওয়ার্ড', autocomplete: 'current-password'});
+    const b = h('button', {class: 'btn b1', type: 'submit'}, 'লগইন');
+    const f = h('form', {class: 'card lbox', novalidate: true},
+      h('div', {class: 'logo'}, '🩺'), h('h2', {}, (PC.site.siteName || '') + ' – পোর্টাল'), p, w, b,
+      h('button', {class: 'btn', type: 'button', onclick: registerView}, 'নতুন রেজিস্ট্রেশন'),
+      h('p', {class: 'sub', style: 'text-align:center'}, 'পাসওয়ার্ড ভুলে গেলে আপনার সেন্টার বা অ্যাডমিনকে জানান।'),
+      h('p', {class: 'back'}, h('a', {href: 'index.html'}, '← ওয়েবসাইটে ফিরুন')));
+    f.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      if (!p.value.trim() || !w.value) { alert('মোবাইল ও পাসওয়ার্ড দিন'); return; }
       b.disabled = true;
       try {
         const {data, error} = await sb.auth.signInWithPassword({email: phoneEmail(p.value), password: w.value});
@@ -28,17 +36,13 @@
         const {data: pr} = await sb.from('profiles').select('status').eq('id', data.user.id).maybeSingle();
         if (!pr || pr.status !== 'active') {
           await sb.auth.signOut();
-          return alert(!pr ? 'প্রোফাইল পাওয়া যায়নি। রেজিস্ট্রেশন সম্পন্ন করুন।' : pr.status === 'pending' ? 'আপনার অ্যাকাউন্ট এখনো অনুমোদিত হয়নি। অনুমোদনের পর লগইন করতে পারবেন।' : 'আপনার অ্যাকাউন্ট বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।');
+          alert(!pr ? 'প্রোফাইল পাওয়া যায়নি। অ্যাডমিন আপনার প্রোফাইল তৈরি করেননি বা রেজিস্ট্রেশন অসম্পূর্ণ।' : pr.status === 'pending' ? 'আপনার অ্যাকাউন্ট এখনো অনুমোদিত হয়নি।' : 'আপনার অ্যাকাউন্ট বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।');
+          return;
         }
         await PC.loadMe(); shell();
       } finally { b.disabled = false; }
-    }, b = h('button', {class: 'btn b1', type: 'button', onclick: go}, 'লগইন');
-    w.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-    app.replaceChildren(h('div', {class: 'login'}, h('div', {class: 'card lbox'},
-      h('div', {class: 'logo'}, '🩺'), h('h2', {}, (PC.site.siteName || '') + ' – পোর্টাল'), p, w, b,
-      h('button', {class: 'btn', type: 'button', onclick: registerView}, 'নতুন রেজিস্ট্রেশন'),
-      h('p', {class: 'sub', style: 'text-align:center'}, 'পাসওয়ার্ড ভুলে গেলে আপনার সেন্টার বা অ্যাডমিনকে জানান।'),
-      h('p', {class: 'back'}, h('a', {href: 'index.html'}, '← ওয়েবসাইটে ফিরুন')))));
+    });
+    app.replaceChildren(h('div', {class: 'login'}, f));
   }
 
   /* ---------- রেজিস্ট্রেশন (রোগী / থেরাপিস্ট / স্টাফ) – অনুমোদনের পর লগইন ---------- */
