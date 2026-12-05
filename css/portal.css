@@ -1,0 +1,29 @@
+/* ফিজিও কেয়ার – পোর্টাল (লগইন + ড্যাশবোর্ড শেল) */
+body{background:#f3f8fa}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(800px 420px at 85% -10%,var(--ice2),transparent 60%),linear-gradient(180deg,var(--ice),#fafdfe)}
+.lbox{width:min(400px,100%);display:grid;gap:12px;padding:28px;box-shadow:var(--sh);animation:fade .3s}
+.lbox:hover{transform:none}.lbox .logo{text-align:center;font-size:2.6rem}.lbox h2{text-align:center;color:var(--navy);font-size:1.3rem}
+.lbox .btn{width:100%}.lbox .back{text-align:center;font-size:.88rem;color:var(--muted)}.lbox .back a{color:var(--teal2);font-weight:600}
+
+/* শেল */
+.shell{position:fixed;inset:0;display:flex;overflow:hidden}
+.side{width:236px;flex:none;background:linear-gradient(180deg,#103d59,#0b2c44);color:#fff;display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto}
+.slogo{display:flex;align-items:center;gap:8px;padding:4px 8px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:10px;line-height:1.25;font-size:1rem}.slogo img{height:34px;max-width:56px;object-fit:contain}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side nav button{display:flex;gap:10px;align-items:center;border:0;background:none;color:#cfe3ee;font:inherit;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;transition:.15s}
+.side nav button:hover{background:rgba(255,255,255,.08)}.side nav button.on{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(14,154,167,.4)}
+.side nav span{font-size:1.15rem}.side nav em{font-style:normal;font-weight:500}
+.sme{margin-top:auto;padding:12px 8px 0;font-size:.82rem;color:#9fc0d3;border-top:1px solid rgba(255,255,255,.12)}
+.pbody{flex:1;min-width:0;display:flex;flex-direction:column}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}.ptop h2{font-size:1.2rem;color:var(--navy)}
+.ptop .row{margin:0}.ptop .date{color:var(--muted);font-size:.85rem}
+#xm{flex:1;overflow:auto;padding:20px 24px 40px}
+.soon{text-align:center;padding:60px 10px;color:var(--muted)}.soon div{font-size:3rem}
+
+@media(max-width:900px){
+  .shell{flex-direction:column-reverse}
+  .side{width:auto;flex-direction:row;padding:6px;overflow-x:auto;overflow-y:hidden;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .slogo,.sme{display:none}.side nav{flex-direction:row;gap:2px}
+  .side nav button{flex-direction:column;gap:0;padding:6px 12px;font-size:.7rem;white-space:nowrap;text-align:center}
+  .ptop{padding:10px 14px}.ptop .date{display:none}#xm{padding:14px 14px 24px}
+}
