@@ -1,190 +1,35 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ফিজিও কেয়ার – পোর্টাল</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--n:#0b3a5b;--t:#0e9aa7;--line:#dcebef;--mu:#587080}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Hind Siliguri',sans-serif;background:#f4fafb;color:#102a3a;line-height:1.6}
-.top{background:var(--n);color:#fff;padding:10px 4%;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.top b{flex:1}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 4% 0}
-.btn{border:2px solid var(--line);background:#fff;color:var(--n);border-radius:999px;padding:6px 16px;font:inherit;font-weight:600;cursor:pointer}
-.btn.on,.btn.p{background:var(--t);border-color:var(--t);color:#fff}.btn.s{padding:2px 12px;font-size:.85rem}
-main{padding:14px 4% 60px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
-.kp{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.kp div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 16px;color:var(--mu);font-size:.85rem}.kp b{display:block;font-size:1.4rem;color:var(--n)}
-input,select{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
-label{font-size:.85rem;font-weight:600}
-.ov{position:fixed;inset:0;background:rgba(10,30,45,.55);display:grid;place-items:center;padding:14px;overflow:auto;z-index:9}
-.ov form{background:#fff;border-radius:18px;padding:20px;width:min(440px,100%);display:grid;gap:8px;max-height:92vh;overflow:auto}
-table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#e9f6f8;color:var(--n)}
-.bx{position:relative;height:110px;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#f1f8fa;margin:10px 0}
-.liq{position:absolute;left:0;right:0;bottom:0;height:0;background-color:var(--c);transition:height 1.6s cubic-bezier(.2,.8,.2,1);background-image:linear-gradient(120deg,rgba(255,255,255,.28) 25%,transparent 25% 50%,rgba(255,255,255,.28) 50% 75%,transparent 75%);background-size:30px 30px;animation:mv 1.4s linear infinite}
-@keyframes mv{to{background-position:30px 0}}
-.bt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;text-shadow:0 1px 3px #fff}.bt b{font-size:1.6rem}
-.bx.full{border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.25)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--n);color:#fff;padding:8px 18px;border-radius:99px;z-index:99}
-</style></head>
-<body><div id="app"></div>
+<html lang="bn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3a5b"><title>ফিজিও কেয়ার বাংলাদেশ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#"><span id="bname"></span></a>
+  <nav class="menu" id="menu"><a href="#about">পরিচিতি</a><a href="#machines">মেশিন</a><a href="#centres">সেন্টার</a><a href="#articles">পরামর্শ</a><a href="#team">থেরাপিস্ট</a><a href="#videos">ভিডিও</a><a href="#reviews">রিভিউ</a><a class="btn b1 sm" href="portal.html">লগইন</a></nav>
+</div></header>
+<div id="greet"></div>
+<main>
+<section class="hero"><i class="blob" style="width:260px;height:260px;background:#0e9aa7;top:-60px;left:-60px"></i><i class="blob" style="width:220px;height:220px;background:#ff7a59;bottom:-50px;right:10%;animation-delay:2s"></i>
+ <div class="wrap hg"><div><span class="tagchip" id="hchip"></span><h1 id="hTitle"></h1><p id="hText"></p>
+  <div class="cta"><button class="btn b2" id="bkA" type="button">📅 অ্যাপয়েন্টমেন্ট নিন</button><button class="btn b1" id="bkC" type="button">💬 অনলাইন কনসাল্ট</button><a class="btn b3" id="waBtn" target="_blank" rel="noopener">হোয়াটসঅ্যাপে কথা বলুন</a><a class="btn" href="portal.html">রোগী রেজিস্ট্রেশন / লগইন</a></div></div>
+  <div class="doc"><div class="ph" id="dph"></div><div class="nm"><b id="dName"></b><small id="dTitle"></small></div></div></div></section>
+<section class="ms" id="stats"><div class="wrap"><div class="mst" id="sg"></div></div></section>
+<section id="about"><div class="wrap"><h2 class="h2">আমাদের সম্পর্কে</h2><div class="abt"><p class="lead" id="aText"></p><div id="aPic"></div></div><div class="grid" id="svc"></div></div></section>
+<section class="alt" id="daily"><div class="wrap"><h2 class="h2">আজকের স্বাস্থ্য টিপস</h2><div class="dc" id="dc"></div></div></section>
+<section id="anim"><div class="wrap"><h2 class="h2">ঘরে বসে সহজ ব্যায়াম</h2><p class="lead">ব্যথা বা আঘাত থাকলে থেরাপিস্টের পরামর্শ ছাড়া ব্যায়াম শুরু করবেন না।</p><div class="cartoon" id="cart"></div></div></section>
+<section class="alt" id="machines"><div class="wrap"><h2 class="h2">আমাদের মেশিন ও ব্যবহারবিধি</h2><p class="lead">মেশিনভিত্তিক থেরাপি শুধু থেরাপিস্টের তত্ত্বাবধানে দেওয়া হয়।</p><div class="mgrid" id="mg"></div></div></section>
+<section id="centres"><div class="wrap"><h2 class="h2">আমাদের সেন্টার</h2><p class="lead">ঠিকানা, সময় ও ম্যাপ।</p><div class="grid" id="cg"></div>
+  <div class="row" style="margin-top:22px"><span>আপনি থেরাপিস্ট?</span><a class="btn b1 sm" href="portal.html#register">থেরাপিস্ট রেজিস্ট্রেশন</a></div></div></section>
+<section id="team"><div class="wrap"><h2 class="h2">আমাদের থেরাপিস্ট</h2><p class="lead">অভিজ্ঞ ও প্রশিক্ষিত থেরাপিস্টগণ আপনার সেবায়।</p><div class="tgrid" id="tg"></div></div></section>
+<section class="alt" id="videos"><div class="wrap"><h2 class="h2">ভিডিও</h2><div class="grid" id="vg"></div></div></section>
+<section id="gallery"><div class="wrap"><h2 class="h2">গ্যালারি</h2><div class="gal" id="gl"></div></div></section>
+<section class="alt" id="reviews"><div class="wrap"><h2 class="h2">রোগীদের মতামত</h2><div class="grid" id="rg"></div></div></section>
+<section id="articles" style="display:none"><div class="wrap"><!-- Blogger-এ এখানে Blog1 উইজেট বসবে --></div></section>
+</main>
+<footer><div class="wrap fg"><div><h3 id="fN"></h3><p id="fA"></p></div><div><h3>লিংক</h3><p><a href="#about">পরিচিতি</a><br><a href="#machines">মেশিন</a><br><a href="#centres">সেন্টার</a></p></div><div><h3>যোগাযোগ</h3><p id="fC"></p></div></div>
+ <div class="wrap" style="margin-top:18px"><button class="btn sm" id="devB" type="button">&lt;/&gt; Developer</button></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-/* ===== এখানে নিজের Supabase তথ্য বসান (anon public key – service_role নয়!) ===== */
-const CFG = {url: 'https://slqetjujdewmpxaavhvh.supabase.co', key: 'sb_publishable_EmONOJmuIrWFFP8dR5KOtQ_q36zep2r', name: 'ফিজিও কেয়ার বাংলাদেশ'};
-
-const sb = supabase.createClient(CFG.url, CFG.key), app = document.getElementById('app');
-const h = (t, a = {}, ...k) => {
-  const e = document.createElement(t);
-  for (const x in a) { if (x.startsWith('on') || x == 'value') e[x] = a[x]; else if (x == 'class') e.className = a[x]; else e.setAttribute(x, a[x]); }
-  k.flat().forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : String(c)); });
-  return e;
-};
-const tk = n => Number(n || 0).toLocaleString('bn-BD');
-const mail = v => v.includes('@') ? v.trim().toLowerCase() : v.replace(/\D/g, '') + '@physio.app';
-const today = () => new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Dhaka'});
-const toast = m => { const t = h('div', {class: 'ts'}, m); document.body.append(t); setTimeout(() => t.remove(), 2200); };
-const fail = e => { if (e) { alert(e.message || e); return true; } return false; };
-const ft = t => t ? new Date(t).toLocaleTimeString('bn-BD', {timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit'}) : '—';
-const earn = (s, w, r) => r > 0 ? Math.round(s * Math.min(w, r) / r) : s;
-const table = (hd, rows) => h('div', {style: 'overflow-x:auto'}, h('table', {}, h('thead', {}, h('tr', {}, hd.map(x => h('th', {}, x)))), h('tbody', {}, rows.map(r => h('tr', {}, r.map(c => h('td', {}, c ?? '')))))));
-const R = {admin: 'অ্যাডমিন', branch: 'সেন্টার ম্যানেজার', therapist: 'থেরাপিস্ট', staff: 'স্টাফ'};
-let me = null, month = today().slice(0, 7), tab = 0, ch = null, apr = 'admin', sel = () => {};
-
-function modal(title, fields, go, btn = 'সংরক্ষণ') {
-  const f = h('form', {}, h('h3', {}, title)), i = {};
-  fields.forEach(x => {
-    const el = x.o ? h('select', {}, x.o.map(o => h('option', {value: o[0]}, o[1]))) : h('input', {type: x.t || 'text'});
-    el.value = x.v ?? ''; i[x.k] = el; f.append(h('label', {}, x.l), el);
-  });
-  const m = h('div', {class: 'ov'}, f);
-  f.append(h('div', {}, h('button', {class: 'btn p', type: 'submit'}, btn), ' ', h('button', {class: 'btn', type: 'button', onclick: () => m.remove()}, 'বাতিল')));
-  f.onsubmit = async e => { e.preventDefault(); const v = {}; for (const k in i) v[k] = i[k].value.trim(); await go(v, () => m.remove()); };
-  document.body.append(m);
-}
-
-/* ---------- মাসিক ডিউটি বক্স (অ্যানিমেশনে ভরে) ---------- */
-function box(w, req) {
-  const pc = req > 0 ? Math.min(100, Math.round(w / req * 100)) : 0, c = pc >= 100 ? '#16a34a' : pc >= 50 ? '#f59e0b' : '#ef4444';
-  const l = h('div', {class: 'liq', style: '--c:' + c}); setTimeout(() => l.style.height = pc + '%', 60);
-  return h('div', {class: 'bx' + (pc >= 100 ? ' full' : '')}, l, h('div', {class: 'bt'}, h('b', {}, tk(pc) + '%' + (pc >= 100 ? ' ✔' : '')), h('small', {}, tk(w) + ' / ' + tk(req) + ' ঘণ্টা')));
-}
-
-/* ---------- লগইন / রেজিস্ট্রেশন ---------- */
-function loginView() {
-  const p = h('input', {placeholder: 'মোবাইল বা ইমেইল'}), w = h('input', {type: 'password', placeholder: 'পাসওয়ার্ড'});
-  app.replaceChildren(h('main', {style: 'max-width:400px;margin:8vh auto'}, h('div', {class: 'card', style: 'display:grid;gap:10px'},
-    h('h2', {}, CFG.name + ' – পোর্টাল'), p, w,
-    h('button', {class: 'btn p', onclick: async () => { const {error} = await sb.auth.signInWithPassword({email: mail(p.value), password: w.value}); if (error) return alert('লগইন হয়নি: মোবাইল/পাসওয়ার্ড ঠিক নেই'); boot(); }}, 'লগইন'),
-    h('button', {class: 'btn', onclick: regView}, 'স্টাফ / থেরাপিস্ট রেজিস্ট্রেশন'))));
-}
-async function regView() {
-  const {data: b} = await sb.from('branches').select('id,name').eq('active', true);
-  modal('রেজিস্ট্রেশন', [{k: 'name', l: 'নাম'}, {k: 'phone', l: 'মোবাইল'}, {k: 'branch', l: 'সেন্টার', o: (b || []).map(x => [x.id, x.name])},
-    {k: 'role', l: 'ধরন', o: [['therapist', 'থেরাপিস্ট'], ['staff', 'স্টাফ']]}, {k: 'des', l: 'পদবি'}, {k: 'pw', l: 'পাসওয়ার্ড (৬+ অক্ষর)', t: 'password'}],
-  async (v, close) => {
-    if (!v.name || v.phone.replace(/\D/g, '').length < 10 || v.pw.length < 6) return alert('নাম, সঠিক মোবাইল ও ৬+ অক্ষরের পাসওয়ার্ড দিন');
-    const {data, error} = await sb.auth.signUp({email: mail(v.phone), password: v.pw}); if (fail(error)) return;
-    if (!data.session) return alert('Supabase-এ Authentication > Providers > Email-এ "Confirm email" বন্ধ করুন');
-    const r = await sb.from('profiles').insert({id: data.user.id, name: v.name, phone: v.phone, branch_id: v.branch || null, role: v.role, designation: v.des, status: 'pending'});
-    if (fail(r.error)) return; close(); await sb.auth.signOut(); alert('জমা হয়েছে। অ্যাডমিন অনুমোদন করলে লগইন করতে পারবেন।');
-  }, 'জমা দিন');
-}
-async function boot() {
-  const {data: {session}} = await sb.auth.getSession(); if (!session) return loginView();
-  const {data} = await sb.from('profiles').select('*,branches(name)').eq('id', session.user.id).maybeSingle();
-  if (!data || data.status != 'active') { await sb.auth.signOut(); alert(data ? 'আপনার অ্যাকাউন্ট এখনো অনুমোদিত হয়নি' : 'প্রোফাইল পাওয়া যায়নি'); return loginView(); }
-  me = data; const s = await sb.from('settings').select('value').eq('key', 'duty_approver').maybeSingle(); apr = s.data?.value || 'admin'; home();
-}
-
-/* ---------- হোম ---------- */
-function home() {
-  const adm = me.role == 'admin', bm = me.role == 'branch', canA = adm || (bm && apr == 'branch');
-  const tabs = adm ? [['স্টাফ', staffTab], ['ডিউটি অনুমোদন', dutyTab], ['সেন্টার', branchTab], ['সেটিংস', setTab]]
-    : bm ? [['স্টাফ', staffTab]].concat(canA ? [['ডিউটি অনুমোদন', dutyTab]] : []) : [['আমার ডিউটি', myTab]];
-  const tb = h('div', {class: 'tabs'}), mn = h('main');
-  tabs.forEach((t, i) => tb.append(h('button', {class: 'btn', onclick: () => sel(i)}, t[0])));
-  app.replaceChildren(h('div', {class: 'top'}, h('b', {}, me.name + ' (' + R[me.role] + (me.branches ? ' – ' + me.branches.name : '') + ')'),
-    h('button', {class: 'btn s', onclick: async () => { ch && sb.removeChannel(ch); await sb.auth.signOut(); loginView(); }}, 'লগআউট')), tb, mn);
-  sel = i => { tab = i; [...tb.children].forEach((b, k) => b.classList.toggle('on', k == i)); mn.textContent = 'লোড হচ্ছে...'; tabs[i][1](mn); };
-  let tm; ch = sb.channel('live').on('postgres_changes', {event: '*', schema: 'public', table: 'duty_logs'}, () => {
-    clearTimeout(tm); tm = setTimeout(() => { if (!document.querySelector('.ov')) sel(tab); }, 800);
-  }).subscribe();
-  sel(0);
-}
-const monthPick = () => h('div', {style: 'margin-bottom:12px'}, 'মাস: ', h('input', {type: 'month', value: month, style: 'width:auto', onchange: e => { month = e.target.value; sel(tab); }}));
-
-/* ---------- স্টাফ/থেরাপিস্টের নিজের ডিউটি ---------- */
-async function myTab(mn) {
-  const [a, b] = await Promise.all([
-    sb.from('duty_month').select('*').eq('user_id', me.id).eq('m', month).maybeSingle(),
-    sb.from('duty_logs').select('*').eq('user_id', me.id).gte('day', month + '-01').lte('day', month + '-31').order('start_at', {ascending: false})]);
-  const logs = b.data || [], open = logs.find(x => x.status == 'open'), w = +(a.data?.worked || 0);
-  const ST = {open: '🟢 চলছে', pending: '⏳ অপেক্ষমাণ', approved: '✅ অনুমোদিত', rejected: '❌ বাতিল'};
-  mn.replaceChildren(monthPick(), h('div', {class: 'card', style: 'max-width:420px'}, h('h3', {}, 'এই মাসের ডিউটি'), box(w, me.req_hours),
-    h('p', {}, 'অনুমোদিত দিন: ' + tk(a.data?.days || 0) + ' • আয় এখন পর্যন্ত: ' + tk(earn(me.salary, w, me.req_hours)) + ' ৳'),
-    +(a.data?.pending_hours || 0) > 0 ? h('p', {}, '⏳ অনুমোদনের অপেক্ষায় ' + tk(a.data.pending_hours) + ' ঘণ্টা (এখনো গণনায় নেই)') : null,
-    h('button', {class: 'btn p', style: 'width:100%;padding:14px', onclick: async () => { const r = await sb.rpc(open ? 'check_out' : 'check_in'); if (!fail(r.error)) sel(tab); }},
-      open ? '⏹ ডিউটি শেষ (শুরু ' + ft(open.start_at) + ')' : '▶ ডিউটি শুরু')),
-    h('h3', {style: 'margin:14px 0 6px'}, 'আমার ডিউটি লগ'), table(['তারিখ', 'শুরু', 'শেষ', 'ঘণ্টা', 'অবস্থা'], logs.map(l => [l.day, ft(l.start_at), ft(l.end_at), l.hours, ST[l.status]])));
-}
-
-/* ---------- স্টাফ তালিকা + মাসিক বক্স ---------- */
-async function staffTab(mn) {
-  const adm = me.role == 'admin';
-  const [p, d, o, b] = await Promise.all([sb.from('profiles').select('*,branches(name)').order('name'), sb.from('duty_month').select('*').eq('m', month),
-    sb.from('duty_logs').select('user_id').eq('status', 'open'), sb.from('branches').select('id,name').order('name')]);
-  if (fail(p.error)) return;
-  const dm = {}; (d.data || []).forEach(x => dm[x.user_id] = x); const on = new Set((o.data || []).map(x => x.user_id)), br = (b.data || []).map(x => [x.id, x.name]);
-  const all = p.data || [], pend = all.filter(x => x.status == 'pending'), st = all.filter(x => x.status == 'active' && ['staff', 'therapist'].includes(x.role));
-  const pc = x => x.req_hours > 0 ? Math.round((dm[x.id]?.worked || 0) / x.req_hours * 100) : 0;
-  const edit = x => modal('এডিট: ' + x.name, [{k: 'name', l: 'নাম', v: x.name}, {k: 'des', l: 'পদবি', v: x.designation}, {k: 'branch', l: 'সেন্টার', o: [['', '—']].concat(br), v: x.branch_id || ''},
-    {k: 'role', l: 'ধরন', o: Object.entries(R), v: x.role}, {k: 'status', l: 'অবস্থা', o: [['active', 'চালু'], ['blocked', 'বন্ধ'], ['pending', 'অপেক্ষমাণ']], v: x.status},
-    {k: 'salary', l: 'মাসিক বেতন (৳)', t: 'number', v: x.salary}, {k: 'req', l: 'মাসের নির্ধারিত ঘণ্টা', t: 'number', v: x.req_hours}],
-  async (v, c) => { const r = await sb.from('profiles').update({name: v.name, designation: v.des, branch_id: v.branch || null, role: v.role, status: v.status, salary: +v.salary || 0, req_hours: +v.req || 0}).eq('id', x.id); if (!fail(r.error)) { c(); sel(tab); } });
-  const reset = x => modal('নতুন পাসওয়ার্ড: ' + x.name, [{k: 'pw', l: 'নতুন পাসওয়ার্ড (৬+)', t: 'password'}], async (v, c) => { const r = await sb.rpc('admin_reset_password', {p_id: x.id, p_pass: v.pw}); if (!fail(r.error)) { c(); toast('✅ পাসওয়ার্ড বদলেছে'); } });
-  const card = x => { const w = +(dm[x.id]?.worked || 0); return h('div', {class: 'card'}, h('b', {}, x.name),
-    h('div', {style: 'color:var(--mu);font-size:.85rem'}, [R[x.role], x.designation, x.branches?.name].filter(Boolean).join(' • ')), box(w, x.req_hours),
-    h('div', {style: 'font-size:.88rem'}, h('span', {class: 'dot', style: 'background:' + (on.has(x.id) ? '#16a34a' : '#9ab')}), on.has(x.id) ? 'এখন ডিউটিতে' : 'ডিউটিতে নেই'),
-    adm ? h('div', {style: 'font-size:.88rem'}, 'আয় এখন: ' + tk(earn(x.salary, w, x.req_hours)) + ' ৳ / ' + tk(x.salary) + ' ৳') : null,
-    adm ? h('div', {style: 'margin-top:8px'}, h('button', {class: 'btn s', onclick: () => edit(x)}, '✏️ এডিট'), ' ', h('button', {class: 'btn s', onclick: () => reset(x)}, '🔑')) : null); };
-  const g = h('div', {class: 'grid'}), q = h('input', {placeholder: '🔍 নাম / সেন্টার / পদবি খুঁজুন', style: 'max-width:300px;margin-bottom:12px', oninput: () => draw()});
-  const draw = () => { const k = q.value.toLowerCase(); g.replaceChildren(...st.filter(x => (x.name + (x.branches?.name || '') + (x.designation || '')).toLowerCase().includes(k)).sort((a, b) => pc(b) - pc(a)).map(card)); };
-  const sum = h('div', {class: 'kp'}, [['মোট স্টাফ', st.length], ['এখন ডিউটিতে', st.filter(x => on.has(x.id)).length], ['১০০% সম্পন্ন ✔', st.filter(x => pc(x) >= 100).length], ['৫০%-এর নিচে', st.filter(x => pc(x) < 50).length]].map(a => h('div', {}, h('b', {}, tk(a[1])), a[0])));
-  const setSt = (x, s) => async () => { const r = await sb.from('profiles').update({status: s}).eq('id', x.id); if (!fail(r.error)) sel(tab); };
-  mn.replaceChildren(monthPick(), sum,
-    adm && pend.length ? h('div', {style: 'margin-bottom:14px'}, h('h3', {}, 'নতুন অ্যাকাউন্ট অনুমোদনের অপেক্ষায় (' + tk(pend.length) + ')'),
-      table(['নাম', 'ধরন', 'সেন্টার', 'ফোন', ''], pend.map(x => [x.name, R[x.role] + (x.designation ? ' – ' + x.designation : ''), x.branches?.name, x.phone,
-        h('span', {}, h('button', {class: 'btn s p', onclick: setSt(x, 'active')}, 'অনুমোদন'), ' ', h('button', {class: 'btn s', onclick: setSt(x, 'blocked')}, 'বাতিল'))]))) : null,
-    q, g); draw();
-}
-
-/* ---------- ডিউটি অনুমোদন ---------- */
-async function dutyTab(mn) {
-  const {data, error} = await sb.from('duty_logs').select('*,profiles(name)').eq('status', 'pending').order('start_at'); if (fail(error)) return;
-  const ap = async (id, ok) => { const r = await sb.rpc('approve_duty', {p_id: id, p_ok: ok}); if (!fail(r.error)) sel(tab); };
-  mn.replaceChildren(h('p', {style: 'margin-bottom:8px'}, 'অনুমোদনের অপেক্ষায়: ' + tk(data.length) + 'টি (অনুমোদন ছাড়া ডিউটি গণনায় আসে না)'),
-    table(['তারিখ', 'নাম', 'শুরু', 'শেষ', 'ঘণ্টা', ''], data.map(l => [l.day, l.profiles?.name, ft(l.start_at), ft(l.end_at), l.hours,
-      h('span', {}, h('button', {class: 'btn s p', onclick: () => ap(l.id, true)}, 'অনুমোদন'), ' ', h('button', {class: 'btn s', onclick: () => ap(l.id, false)}, 'বাতিল'))])));
-}
-
-/* ---------- সেন্টার (অ্যাডমিন নিজেই যোগ/এডিট) ---------- */
-async function branchTab(mn) {
-  const {data} = await sb.from('branches').select('*').order('created_at');
-  const ed = b => modal(b ? 'সেন্টার এডিট' : 'নতুন সেন্টার', [{k: 'name', l: 'নাম', v: b?.name}, {k: 'address', l: 'ঠিকানা', v: b?.address}, {k: 'phone', l: 'ফোন', v: b?.phone}, {k: 'hours', l: 'সময়', v: b?.hours},
-    {k: 'active', l: 'অবস্থা', o: [['true', 'চালু'], ['false', 'বন্ধ']], v: String(b ? b.active : true)}],
-  async (v, c) => { if (!v.name) return alert('নাম দিন'); const row = {name: v.name, address: v.address, phone: v.phone, hours: v.hours, active: v.active == 'true'};
-    const r = b ? await sb.from('branches').update(row).eq('id', b.id) : await sb.from('branches').insert(row); if (!fail(r.error)) { c(); sel(tab); } });
-  mn.replaceChildren(h('button', {class: 'btn p', style: 'margin-bottom:10px', onclick: () => ed()}, '+ নতুন সেন্টার'),
-    table(['নাম', 'ঠিকানা', 'ফোন', 'অবস্থা', ''], (data || []).map(b => [b.name, b.address, b.phone, b.active ? '🟢 চালু' : '⛔ বন্ধ', h('button', {class: 'btn s', onclick: () => ed(b)}, 'এডিট')])));
-}
-
-/* ---------- সেটিংস ---------- */
-function setTab(mn) {
-  const s = h('select', {}, h('option', {value: 'admin'}, 'শুধু অ্যাডমিন'), h('option', {value: 'branch'}, 'অ্যাডমিন + সেন্টার ম্যানেজার')); s.value = apr;
-  mn.replaceChildren(h('div', {class: 'card', style: 'max-width:420px;display:grid;gap:8px'}, h('h3', {}, 'ডিউটি অনুমোদন কে করতে পারবে?'), s,
-    h('button', {class: 'btn p', onclick: async () => { const r = await sb.from('settings').upsert({key: 'duty_approver', value: s.value}); if (!fail(r.error)) { apr = s.value; toast('✅ সংরক্ষিত'); } }}, 'সংরক্ষণ')));
-}
-
-boot();
-</script></body></html>
+<script src="js/config.js"></script><script src="js/defaults.js"></script><script src="js/api.js"></script><script src="js/site.js"></script>
+</body></html>
