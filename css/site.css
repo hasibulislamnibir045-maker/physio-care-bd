@@ -1,0 +1,90 @@
+/* ফিজিও কেয়ার – পাবলিক সাইট (base.css-এর পরে লোড হবে) */
+section{padding:68px 0}.alt{background:var(--ice)}
+.h2{font-size:clamp(1.6rem,4vw,2.3rem);color:var(--navy);margin-bottom:8px}.lead{color:var(--muted);margin-bottom:28px;max-width:62ch}
+header.top{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:1.1rem}.brand img{height:38px}
+nav.menu{display:flex;gap:18px;align-items:center}
+nav.menu a:not(.btn){position:relative;font-weight:500;color:#25506b;padding:6px 2px}
+nav.menu a:not(.btn)::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--coral);transform:scaleX(0);transition:.25s}
+nav.menu a:hover::after,nav.menu a.on::after{transform:scaleX(1)}nav.menu a.on{color:var(--teal2)}
+html{scroll-padding-top:74px}
+
+.hero{position:relative;overflow:hidden;padding:48px 0 84px;background:radial-gradient(900px 480px at 90% -10%,var(--ice2),transparent 60%),linear-gradient(180deg,var(--ice),#fafdfe)}
+.hero .wrap{position:relative;z-index:1}.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.4;animation:fl 7s ease-in-out infinite;pointer-events:none}
+.tagchip{display:inline-block;background:#fff;border:1px solid var(--ice2);padding:5px 16px;border-radius:999px;color:var(--teal2);font-weight:600;font-size:.9rem;margin-bottom:14px;animation:fl 4s ease-in-out infinite}
+.hero h1{font-size:clamp(2rem,5.5vw,3.5rem);color:var(--navy)}.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{color:#3d5f73;max-width:54ch;margin:14px 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.cta .b2{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,89,.55)}100%{box-shadow:0 0 0 18px rgba(255,122,89,0)}}
+.doc{position:relative;justify-self:center;width:min(430px,100%)}
+.doc .ph{aspect-ratio:4/5;border-radius:32px 32px 140px 32px;overflow:hidden;background:linear-gradient(150deg,var(--teal),var(--navy2));box-shadow:0 30px 60px rgba(11,58,91,.28);animation:fl 6s ease-in-out infinite}
+.doc .ph img{width:100%;height:100%;object-fit:cover}
+.doc .nm{position:absolute;left:-12px;bottom:26px;background:#fff;border-radius:16px;padding:12px 18px;box-shadow:var(--sh)}.doc .nm b{display:block;color:var(--navy)}.doc .nm small{color:var(--muted)}
+
+/* হিরোর নিচে স্ট্যাটস স্ট্রিপ */
+.ms{padding:0;margin-top:-30px;position:relative;z-index:2}.ms .wrap{width:min(820px,92%)}
+.mst{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.msc{padding:12px 6px;text-align:center;border-right:1px solid var(--line)}.msc:last-child{border-right:0}
+.msc b{display:block;font-size:2rem;line-height:1.2;color:var(--navy)}.msc span{display:block;font-size:.68rem;line-height:1.25;color:var(--muted)}
+@media(max-width:480px){.msc b{font-size:1rem}.msc span{font-size:.58rem}}
+
+/* কার্ড */
+.card{transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.ico{width:50px;height:50px;border-radius:14px;background:var(--ice);display:grid;place-items:center;font-size:1.5rem;margin-bottom:10px}
+.card h3{color:var(--navy);font-size:1.1rem;margin-bottom:6px}.card p,.card li{color:var(--muted);font-size:.95rem}
+.abt{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin-bottom:30px}.abt .lead{max-width:none;margin:0;white-space:pre-line}
+.abt img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;box-shadow:var(--sh)}
+
+.dc{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,#fff,var(--ice));border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--sh)}
+.dc .big{font-size:3.4rem;animation:fl 4s ease-in-out infinite}.dc small{color:var(--teal2);font-weight:600}.dc h3{color:var(--navy);margin:4px 0;font-size:1.3rem}
+.gr{margin:18px auto 0;width:min(780px,92%);border-radius:28px;padding:30px 22px;text-align:center;color:#fff;background:linear-gradient(135deg,#0b3a5b,#0e9aa7 60%,#ff7a59);box-shadow:var(--sh)}
+.gr .em{font-size:3rem;animation:fl 3s ease-in-out infinite}.gr h2{font-size:clamp(1.4rem,5vw,2.3rem)}.gr p{margin:8px auto 10px;max-width:48ch}.gr .row{justify-content:center}
+
+/* ব্যায়াম কার্টুন */
+.cartoon{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.cartoon .card{text-align:center}
+.cartoon svg{width:130px;height:156px;display:block;margin:0 auto 6px}
+.fg-s{stroke:#13547f;stroke-width:5;stroke-linecap:round;fill:none}.fh{fill:#ffd9b8;stroke:#13547f;stroke-width:4}
+.armL,.armR{transform-origin:50px 44px}.legL,.legR{transform-origin:50px 72px}.hd{transform-origin:50px 34px}
+@keyframes neck{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}@keyframes upL{50%{transform:rotate(165deg)}}@keyframes upR{50%{transform:rotate(-165deg)}}
+@keyframes swL{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}@keyframes swR{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes bob{50%{transform:translateY(-3px)}}@keyframes sqb{50%{transform:translateY(12px)}}@keyframes sql{50%{transform:translateY(12px) scaleY(.68)}}@keyframes brt{0%,100%{transform:scale(.6)}50%{transform:scale(1.1)}}
+.a-neck .hd{animation:neck 2.4s ease-in-out infinite}.a-arms .armL{animation:upL 2.8s ease-in-out infinite}.a-arms .armR{animation:upR 2.8s ease-in-out infinite}
+.a-walk .legL,.a-walk .armR{animation:swL 1.2s ease-in-out infinite}.a-walk .legR,.a-walk .armL{animation:swR 1.2s ease-in-out infinite}.a-walk .all{animation:bob .6s ease-in-out infinite}
+.a-squat .bd{animation:sqb 2.8s ease-in-out infinite}.a-squat .legL,.a-squat .legR{animation:sql 2.8s ease-in-out infinite}
+.brth{width:110px;height:110px;margin:23px auto;border-radius:50%;background:radial-gradient(circle,#b8f1f6,#0e9aa7);animation:brt 6s ease-in-out infinite}
+
+/* মেশিন */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,230px);justify-content:center;gap:16px}
+.mc{width:230px;height:330px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.mc .mi{position:relative;height:165px;flex:none;display:grid;place-items:center;font-size:3rem;background:#fff;border-bottom:1px solid var(--line)}
+.mc .mi img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+.mc .mb{flex:1;display:flex;flex-direction:column;padding:12px 14px;min-height:0}.mc h3{font-size:1rem;margin-bottom:4px}
+.mc .clamp{font-size:.85rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.mc .more{margin-top:auto;align-self:flex-start}
+.mdl{max-width:520px;width:100%;max-height:90vh;overflow-y:auto}.mdl:hover{transform:none;box-shadow:none}.mdl img{width:100%;max-height:260px;object-fit:contain;margin-bottom:10px}.mdl ul{padding-left:18px;margin:6px 0}
+.tag2{display:inline-block;background:#fff3c4;color:#7a5b00;border-radius:8px;padding:1px 10px;font-size:.8rem;font-weight:600;margin-top:8px}
+@media(max-width:520px){.mgrid{grid-template-columns:repeat(2,1fr);gap:10px}.mc{width:auto;height:320px}.mc .mi{height:125px}}
+
+/* সেন্টার, টিম */
+.cc h3{font-size:1rem}.cc .ad{font-size:.85rem;line-height:1.5}.cmap{width:100%;height:150px;border:0;border-radius:12px;margin-top:10px;background:var(--ice)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,150px);gap:14px}
+.tcard{width:150px;text-align:center;padding:14px 10px 12px}.tcard .tp{width:76px;height:76px;margin:0 auto 8px;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,var(--teal),var(--navy2));display:grid;place-items:center;font-size:2rem;border:3px solid var(--ice2)}
+.tcard .tp img{width:100%;height:100%;object-fit:cover}.tcard h3{font-size:.92rem;margin-bottom:2px}.tcard small{color:var(--teal2);font-weight:600;display:block;font-size:.76rem;line-height:1.3}.tcard p{font-size:.76rem;line-height:1.3}
+@media(max-width:480px){.tgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.tcard{width:auto}}
+
+/* ভিডিও, গ্যালারি, রিভিউ */
+.vc{padding:0;overflow:hidden;cursor:pointer}.vc .mi{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--ice2),var(--ice));display:grid;place-items:center;font-size:3rem}.vc .mi img{width:100%;height:100%;object-fit:cover}.vc .mb{padding:14px 18px}
+.pl{position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(255,122,89,.92);color:#fff;display:grid;place-items:center;font-size:1.4rem;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.vwrap{width:min(900px,94vw);text-align:center}.vbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}.vbox iframe,.vbox video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;cursor:zoom-in;transition:.3s}.gal img:hover{transform:scale(1.04)}
+.stars{color:#f5a623;letter-spacing:2px;font-size:1.1rem}.rvw p{font-style:italic;margin:6px 0}
+
+/* ফুটার, বুকিং, ডেভেলপার */
+footer{background:var(--navy);color:#cfe3ee;padding:44px 0 40px}footer h3{color:#fff;margin-bottom:8px}footer a{color:#cfe3ee}.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+.payinfo{padding:12px 16px;background:var(--ice);border-radius:12px;font-size:.9rem;line-height:1.8}
+.dv{text-align:center;max-width:440px;padding:34px 24px}.dv b{display:block;font-size:2.2rem;line-height:1.15;background:linear-gradient(90deg,#0e9aa7,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}.dv span{display:block;margin:8px 0;color:var(--muted);letter-spacing:.12em}
+#ld{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#0e9aa7,#ff7a59);z-index:2000;transition:width .4s,opacity .3s}
+
+@media(max-width:860px){section{padding:48px 0}.hg,.fg,.abt{grid-template-columns:1fr}.doc{order:-1;width:min(300px,86%)}.abt img{order:-1}
+  nav.menu{overflow-x:auto;max-width:62vw;gap:14px;scrollbar-width:none}nav.menu a{white-space:nowrap}.dc{grid-template-columns:1fr;text-align:center}}
