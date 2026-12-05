@@ -1,0 +1,63 @@
+/* ফিজিও কেয়ার – সাধারণ স্টাইল (পাবলিক সাইট ও পোর্টাল দুটোতেই লাগবে) */
+:root{--navy:#0b3a5b;--navy2:#13547f;--teal:#0e9aa7;--teal2:#0b7f8a;--ice:#e9f6f8;--ice2:#d3edf1;--coral:#ff7a59;--ink:#102a3a;--muted:#587080;--line:#dcebef;--ok:#19a974;--bad:#e45454;--warn:#f4a340;--r:18px;--sh:0 12px 34px rgba(11,58,91,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;color:var(--ink);background:#fafdfe;line-height:1.7;font-size:16px;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.3;font-weight:700}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid rgba(14,154,167,.45);outline-offset:2px}
+
+/* বাটন */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 20px;border-radius:999px;font:inherit;font-weight:600;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:.15s;width:auto}
+.btn:hover{border-color:var(--teal);filter:brightness(1.04)}.btn:active{transform:scale(.95)}.btn:disabled{opacity:.55;pointer-events:none}
+.b1{background:var(--navy);color:#fff;border-color:var(--navy)}.b2{background:var(--coral);color:#fff;border-color:var(--coral)}
+.b3{background:#fff;color:#128c4a;border-color:#25d366}.bg{background:var(--ok);color:#fff;border-color:var(--ok)}.br{color:var(--bad);border-color:#f4c4c4}
+.btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}.sm{padding:3px 13px;font-size:.85rem}
+
+/* কার্ড, গ্রিড, সারি */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.sub{color:var(--muted);font-size:.92rem}.hide{display:none!important}
+
+/* ফর্ম */
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fcfeff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:0}
+label{display:block;font-size:.88rem;font-weight:600;color:var(--navy)}label>*{margin-top:3px;font-weight:400}
+.row input,.row select{width:auto}
+
+/* মোডাল */
+.ov{position:fixed;inset:0;background:rgba(10,30,45,.55);z-index:900;display:grid;place-items:center;padding:14px;overflow:auto;animation:fade .2s}
+.mform,.ov .box{background:#fff;border-radius:20px;padding:22px;width:min(480px,100%);display:grid;gap:10px;max-height:92vh;overflow:auto}
+@keyframes fade{from{opacity:0}}
+
+/* টেবিল */
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 12px;border-bottom:1px solid #edf3f5;text-align:left;vertical-align:top}
+th{background:var(--ice);color:var(--navy);white-space:nowrap}tr:last-child td{border-bottom:0}
+
+/* KPI */
+.kp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));margin:12px 0}
+.k{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(11,58,91,.05)}
+.k i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:1.4rem;background:var(--ice);flex:none}
+.k i.g{background:#dff5ec}.k i.o{background:#fdf0dc}.k i.p{background:#ece6fd}.k i.r{background:#fde3e3}
+.k b{display:block;font-size:1.3rem;color:var(--navy);line-height:1.2}.k span{font-size:.8rem;color:var(--muted)}
+
+/* অবস্থার ট্যাগ */
+.chip{display:inline-block;border-radius:8px;padding:2px 10px;margin:2px;font-size:.82rem;border:0;font-family:inherit;cursor:pointer}
+.green{background:#d9f5e3;color:#14703e}.yellow{background:#fff3c4;color:#7a5b00}.red{background:#fde0e0;color:#9b1c1c}
+
+/* খালি অবস্থা, লোডিং, টোস্ট */
+.empty{text-align:center;padding:36px 10px;color:var(--muted);background:#fff;border:1px dashed #cfe3ea;border-radius:var(--r);margin:10px 0}.empty div{font-size:2.4rem}
+.sk i{display:block;height:56px;border-radius:12px;margin:10px 0;background:linear-gradient(90deg,#e8f0f3 25%,#f6fafb 50%,#e8f0f3 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 20px;border-radius:999px;z-index:2000;opacity:0;transition:.3s;pointer-events:none;box-shadow:var(--sh)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* স্ক্রল-রিভিল ও অ্যানিমেশন */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media print{.noprint{display:none!important}}
