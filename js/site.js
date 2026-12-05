@@ -57,7 +57,7 @@
       h('div', {class: 'mb'}, h('h3', {}, m.n), h('p', {class: 'clamp'}, m.use), h('button', {class: 'btn sm more', type: 'button', onclick: () => machineModal(m)}, 'আরও দেখুন')))));
   }
   function machineModal(m) {
-    const mo = h('div', {class: 'ov', onclick: e => e.target === mo && mo.remove()}, h('div', {class: 'card mdl'},
+    const mo = h('div', {class: 'ov', onclick: e => { if (e.target === mo) mo.remove(); }}, h('div', {class: 'card mdl'},
       okUrl(m.img) ? h('img', {src: m.img, alt: m.n}) : null, h('h3', {}, m.n), h('p', {}, m.use),
       (m.rules || []).length ? h('ul', {}, m.rules.map(r => h('li', {}, r))) : null, h('span', {class: 'tag2'}, 'থেরাপিস্টের তত্ত্বাবধানে'),
       h('div', {class: 'row', style: 'justify-content:center'}, h('button', {class: 'btn', type: 'button', onclick: () => mo.remove()}, '✕ বন্ধ'))));
@@ -89,7 +89,7 @@
     return '';
   }
   function play(v) {
-    const box = h('div', {class: 'vbox'}), s = embedUrl(v.url), m = h('div', {class: 'ov', onclick: e => e.target === m && m.remove()});
+    const box = h('div', {class: 'vbox'}), s = embedUrl(v.url), m = h('div', {class: 'ov', onclick: e => { if (e.target === m) m.remove(); }});
     if (/\.(mp4|webm)(\?|$)/i.test(v.url || '')) box.append(h('video', {src: v.url, controls: true, autoplay: true, playsinline: true}));
     else if (s) box.append(h('iframe', {src: s, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, title: v.t}));
     else return void window.open(v.url, '_blank', 'noopener');
@@ -121,7 +121,7 @@
 
   /* বুকিং: bookings টেবিলে জমা (anon insert অনুমোদিত) */
   function done(title, msg, w) {
-    const m = h('div', {class: 'ov', onclick: e => e.target === m && m.remove()}, h('div', {class: 'card dv'}, h('h3', {}, title), h('p', {class: 'sub', style: 'margin:8px 0 14px'}, msg),
+    const m = h('div', {class: 'ov', onclick: e => { if (e.target === m) m.remove(); }}, h('div', {class: 'card dv'}, h('h3', {}, title), h('p', {class: 'sub', style: 'margin:8px 0 14px'}, msg),
       h('div', {class: 'row', style: 'justify-content:center'}, h('a', {class: 'btn b3', href: wa(w), target: '_blank', rel: 'noopener'}, 'হোয়াটসঅ্যাপে মেসেজ দিন'), h('button', {class: 'btn', type: 'button', onclick: () => m.remove()}, 'বন্ধ'))));
     document.body.append(m);
   }
