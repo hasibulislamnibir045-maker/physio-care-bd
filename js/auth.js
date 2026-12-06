@@ -24,7 +24,8 @@
     const f = h('form', {class: 'card lbox', novalidate: true},
       h('div', {class: 'logo'}, '🩺'), h('h2', {}, (PC.site.siteName || '') + ' – পোর্টাল'), p, w, b,
       h('button', {class: 'btn', type: 'button', onclick: registerView}, 'নতুন রেজিস্ট্রেশন'),
-      h('p', {class: 'sub', style: 'text-align:center'}, 'পাসওয়ার্ড ভুলে গেলে আপনার সেন্টার বা অ্যাডমিনকে জানান।'),
+      h('button', {class: 'btn sm', type: 'button', onclick: forgot}, 'পাসওয়ার্ড ভুলে গেছেন?'),
+      h('p', {class: 'sub', style: 'text-align:center'}, 'ইমেইল দিয়ে খুললে ইমেইলে লিংক যাবে। শুধু মোবাইল দিয়ে খুললে সেন্টার বা অ্যাডমিনকে জানান।'),
       h('p', {class: 'back'}, h('a', {href: 'index.html'}, '← ওয়েবসাইটে ফিরুন')));
     f.addEventListener('submit', async ev => {
       ev.preventDefault();
@@ -45,23 +46,41 @@
     app.replaceChildren(h('div', {class: 'login'}, f));
   }
 
+  function forgot() {
+    modal('পাসওয়ার্ড রিসেট', [{k: 'email', l: 'আপনার ইমেইল (যে ইমেইলে অ্যাকাউন্ট খুলেছেন)', t: 'email', p: 'name@gmail.com'}], async (v, close) => {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return alert('সঠিক ইমেইল দিন');
+      const {error} = await sb.auth.resetPasswordForEmail(v.email.toLowerCase(), {redirectTo: location.origin + location.pathname});
+      if (fail(error)) return; close(); alert('ইমেইলে একটি লিংক পাঠানো হয়েছে (যদি এই ইমেইলে অ্যাকাউন্ট থাকে)। লিংকে ক্লিক করে নতুন পাসওয়ার্ড দিন। না পেলে Spam ফোল্ডার দেখুন।');
+    }, 'লিংক পাঠান');
+  }
+  /* রিসেট লিংকে ক্লিক করে ফিরলে নতুন পাসওয়ার্ড চাওয়া হয় */
+  sb.auth.onAuthStateChange(ev => {
+    if (ev === 'PASSWORD_RECOVERY') modal('নতুন পাসওয়ার্ড দিন', [{k: 'pw', l: 'নতুন পাসওয়ার্ড (৬+ অক্ষর)', t: 'password'}], async (v, close) => {
+      if (v.pw.length < 6) return alert('কমপক্ষে ৬ অক্ষর দিন');
+      const {error} = await sb.auth.updateUser({password: v.pw}); if (fail(error)) return;
+      close(); toast('✅ পাসওয়ার্ড বদলেছে'); history.replaceState(null, '', location.pathname);
+    }, 'সংরক্ষণ');
+  });
+
   /* ---------- রেজিস্ট্রেশন (রোগী / থেরাপিস্ট / স্টাফ) – অনুমোদনের পর লগইন ---------- */
   async function registerView() {
     const br = await PC.branches();
     if (!br.length) return alert('এখনো কোনো সেন্টার যোগ করা হয়নি। অ্যাডমিনের সাথে যোগাযোগ করুন।');
-    modal('নতুন রেজিস্ট্রেশন', [{k: 'role', l: 'আমি একজন', o: [['patient', 'রোগী'], ['therapist', 'থেরাপিস্ট'], ['staff', 'স্টাফ']]}, {k: 'name', l: 'নাম'}, {k: 'phone', l: 'মোবাইল নম্বর', p: '01XXXXXXXXX'},
+    modal('নতুন রেজিস্ট্রেশন', [{k: 'role', l: 'আমি একজন', o: [['patient', 'রোগী'], ['therapist', 'থেরাপিস্ট'], ['staff', 'স্টাফ']]}, {k: 'name', l: 'নাম'}, {k: 'phone', l: 'মোবাইল নম্বর', p: '01XXXXXXXXX'}, {k: 'email', l: 'ইমেইল (ঐচ্ছিক) – দিলে এই ইমেইল দিয়েই লগইন করবেন', t: 'email', p: 'name@gmail.com'},
       {k: 'branch', l: 'সেন্টার', o: br.map(b => [b.id, b.name])}, {k: 'des', l: 'পদবি / যোগ্যতা (থেরাপিস্ট/স্টাফের জন্য, যেমন BPT)'}, {k: 'pw', l: 'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)', t: 'password'}],
     async (v, close) => {
       if (!v.name || v.phone.replace(/\D/g, '').length < 10) return alert('নাম ও সঠিক মোবাইল নম্বর দিন');
       if (v.pw.length < 6) return alert('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর হতে হবে');
-      const {data, error} = await sb.auth.signUp({email: phoneEmail(v.phone), password: v.pw});
+      if (v.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return alert('সঠিক ইমেইল দিন');
+      const em = v.email ? v.email.toLowerCase() : phoneEmail(v.phone);
+      const {data, error} = await sb.auth.signUp({email: em, password: v.pw});
       if (fail(error)) return;
       if (!data.session) return alert('Supabase-এ Authentication > Providers > Email > "Confirm email" বন্ধ করুন, তারপর আবার চেষ্টা করুন।');
-      const r = await sb.from('profiles').insert({id: data.user.id, name: v.name, phone: v.phone, branch_id: v.branch, role: v.role, status: 'pending',
+      const r = await sb.from('profiles').insert({id: data.user.id, name: v.name, phone: v.phone, email: v.email ? v.email.toLowerCase() : null, branch_id: v.branch, role: v.role, status: 'pending',
         designation: v.role === 'patient' ? null : v.des, qualification: v.role === 'therapist' ? v.des : null});
       if (fail(r.error)) return;
       close(); await sb.auth.signOut();
-      alert('রেজিস্ট্রেশন জমা হয়েছে। সেন্টার/অ্যাডমিন অনুমোদন করলে লগইন করতে পারবেন।');
+      alert('রেজিস্ট্রেশন জমা হয়েছে। অনুমোদনের পর ' + (v.email ? 'আপনার ইমেইল (' + v.email + ')' : 'মোবাইল নম্বর') + ' দিয়ে লগইন করতে পারবেন।');
     }, 'জমা দিন');
   }
 
