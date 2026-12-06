@@ -52,3 +52,9 @@ body{background:#f3f8fa}
 .cal div{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:.8rem;background:#eef3f5;color:var(--muted);cursor:pointer}
 .cal .e{background:none;cursor:default}.cal .c1{background:#19a974;color:#fff}.cal .c75{background:#3b82f6;color:#fff}.cal .c5{background:#f4a340;color:#fff}.cal .c25{background:#f1d23a;color:#333}.cal .c0{background:#e45454;color:#fff}
 .calbox{background:#fff;border-radius:20px;padding:22px;width:min(480px,100%);max-height:92vh;overflow:auto}
+
+/* অ্যাপয়েন্টমেন্ট কার্ড */
+.acard{border-left:5px solid var(--c)}.acard h3{font-size:1rem}.acard .st{float:right;background:var(--c);color:#fff;border-radius:999px;padding:0 10px;font-size:.75rem}
+.bd{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.74rem;background:#eef5f7;color:var(--muted);margin:2px 2px 0 0}
+.tchips{display:flex;flex-wrap:wrap;gap:4px;max-width:230px}.tch{display:inline-flex;align-items:center;background:var(--ice);border-radius:8px;padding:0 2px 0 8px;font-size:.78rem}.tch button{border:0;background:none;color:var(--bad);cursor:pointer;padding:0 5px}
+select.tadd{width:auto;max-width:110px;padding:2px 6px;font-size:.78rem;border-radius:8px}
