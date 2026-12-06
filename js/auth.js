@@ -7,11 +7,11 @@
 
   /* রোল অনুযায়ী মেনু: [আইকন, নাম, মডিউলের নাম] */
   const NAV = {
-    admin: [['📊', 'ড্যাশবোর্ড', 'adminDash'], ['📅', 'অ্যাপয়েন্টমেন্ট', 'appts'], ['🟢', 'ডিউটি', 'duty'], ['🧑‍🤝‍🧑', 'রোগী', 'patientsAdmin'], ['👥', 'স্টাফ', 'staff'],
+    admin: [['📊', 'ড্যাশবোর্ড', 'adminDash'], ['📅', 'অ্যাপয়েন্টমেন্ট', 'appts'], ['🟢', 'ডিউটি', 'duty'], ['🧑‍🤝‍🧑', 'রোগী', 'patientsAdmin'], ['👥', 'স্টাফ', 'staff'], ['🔐', 'অ্যাকাউন্ট', 'accounts'],
       ['💼', 'বেতন', 'pay'], ['💸', 'খরচ', 'expenses'], ['✅', 'অনুমোদন', 'approvals'], ['💬', 'বুকিং', 'bookings'], ['⭐', 'রিভিউ', 'reviews'],
       ['🖼', 'সাইট এডিট', 'siteEditor'], ['🏥', 'সেন্টার', 'branches'], ['⚙️', 'সেটিংস', 'settings']],
-    branch: [['📅', 'অ্যাপয়েন্টমেন্ট', 'appts'], ['🧑‍🤝‍🧑', 'রোগী', 'patientsBranch'], ['👥', 'স্টাফ', 'staff'], ['✅', 'অনুমোদন', 'approvals'], ['💬', 'বুকিং', 'bookings']],
-    therapist: [['🟢', 'ডিউটি', 'myDuty'], ['🧑‍🤝‍🧑', 'আমার রোগী', 'myPatients']],
+    branch: [['🏠', 'হোম', 'branchDash'], ['📅', 'অ্যাপয়েন্টমেন্ট', 'appts'], ['🧑‍🤝‍🧑', 'রোগী', 'patientsBranch'], ['👥', 'স্টাফ', 'staff'], ['✅', 'অনুমোদন', 'approvals'], ['💬', 'বুকিং', 'bookings']],
+    therapist: [['🏠', 'হোম', 'therDash'], ['🟢', 'ডিউটি', 'myDuty'], ['🧑‍🤝‍🧑', 'আমার রোগী', 'myPatients']],
     staff: [['🟢', 'ডিউটি', 'myDuty']],
     patient: [['🩺', 'চিকিৎসা', 'myCare'], ['📄', 'প্রেসক্রিপশন', 'myRx'], ['⭐', 'রিভিউ', 'myReview']]
   };
@@ -80,6 +80,7 @@
       };
       main.replaceChildren(skeleton()); PC.refresh = run; run();
     };
+    PC.go = key => { const i = nav.findIndex(x => x[2] === key); if (i >= 0) open(i); };
     nav.forEach((n, i) => menu.append(h('button', {type: 'button', onclick: () => open(i)}, h('span', {}, n[0]), h('em', {}, n[1]))));
     app.replaceChildren(h('div', {class: 'shell'},
       h('aside', {class: 'side'}, h('div', {class: 'slogo'}, PC.okUrl(PC.site.logo) ? h('img', {src: PC.site.logo, alt: ''}) : h('span', {}, '🩺'), h('b', {}, PC.site.siteName)), menu,
