@@ -20,19 +20,14 @@
           u.status === 'pending' ? btn('অনুমোদন', act(() => q(sb.rpc('approve_user', {p_id: u.id, p_ok: true})), '✅ অনুমোদিত'), 'sm bg') : null,
           u.id !== me.id ? btn(u.status === 'blocked' ? '✅ চালু' : '⛔ বন্ধ', act(() => q(sb.from('profiles').update({status: u.status === 'blocked' ? 'active' : 'blocked'}).eq('id', u.id))), 'sm') : null)]), 'কোনো অ্যাকাউন্ট নেই'));
     }
-    /* নতুন অ্যাকাউন্ট: আলাদা টেম্প ক্লায়েন্ট দিয়ে signUp, তাই অ্যাডমিনের লগইন নষ্ট হয় না */
+    /* নতুন অ্যাকাউন্ট: ডাটাবেস ফাংশনে তৈরি হয় (06_register.sql), কোনো ইমেইল পাঠানো হয় না */
     const create = () => modal('নতুন অ্যাকাউন্ট তৈরি', [{k: 'role', l: 'ধরন', o: [['branch', 'সেন্টার ম্যানেজার'], ['therapist', 'থেরাপিস্ট'], ['staff', 'স্টাফ'], ['patient', 'রোগী'], ['admin', 'অ্যাডমিন']]}, {k: 'name', l: 'নাম'},
       {k: 'phone', l: 'মোবাইল (১১ ডিজিট)', p: '01XXXXXXXXX'}, {k: 'email', l: 'ইমেইল (ঐচ্ছিক) – দিলে এই ইমেইল দিয়ে লগইন; না দিলে মোবাইল দিয়ে', t: 'email', p: 'name@gmail.com'}, {k: 'branch', l: 'সেন্টার', o: bo}, {k: 'des', l: 'পদবি / যোগ্যতা'}, {k: 'pw', l: 'পাসওয়ার্ড (৬+)', t: 'password'}],
     async (v, c) => {
       if (!v.name || v.phone.replace(/\D/g, '').length < 10 || v.pw.length < 6) return alert('নাম, সঠিক মোবাইল ও ৬+ অক্ষরের পাসওয়ার্ড দিন');
       if (v.role !== 'admin' && !v.branch) return alert('সেন্টার বাছুন');
-      const tmp = supabase.createClient(PC.C.supabaseUrl, PC.C.supabaseKey, {auth: {persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'pc-tmp'}});
-      if (v.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return alert('সঠিক ইমেইল দিন');
-      const em = v.email ? v.email.toLowerCase() : phoneEmail(v.phone);
-      const {data, error} = await tmp.auth.signUp({email: em, password: v.pw}); if (PC.fail(error)) return;
-      if (!data.user) return alert('অ্যাকাউন্ট তৈরি হয়নি। Supabase-এ "Confirm email" বন্ধ আছে কিনা দেখুন।');
-      const r = await sb.from('profiles').insert({id: data.user.id, name: v.name, phone: v.phone, email: v.email ? v.email.toLowerCase() : null, role: v.role, branch_id: v.branch || null, designation: v.role === 'patient' ? null : v.des, status: 'active'}); if (PC.fail(r.error)) return;
-      if (v.role === 'patient') await sb.from('patients').insert({name: v.name, phone: v.phone, branch_id: v.branch, user_id: data.user.id});
+      const r = await sb.rpc('admin_create_user', {p_name: v.name, p_phone: v.phone, p_login: em, p_email: v.email || null, p_role: v.role, p_branch: v.branch || null, p_des: v.des || null, p_pass: v.pw});
+      if (PC.fail(r.error)) return;
       c(); toast('✅ অ্যাকাউন্ট তৈরি হয়েছে'); load();
     }, 'তৈরি করুন');
     srch.oninput = draw; rsel.onchange = draw;
