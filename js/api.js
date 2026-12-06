@@ -36,9 +36,21 @@
   }
   const ERR = [[/Invalid login/i, 'মোবাইল বা পাসওয়ার্ড ঠিক নেই'], [/row-level security|permission denied/i, 'এই কাজের অনুমতি নেই'],
     [/already registered|already been registered/i, 'এই মোবাইল/ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে'], [/duplicate key/i, 'এই তথ্য আগেই আছে'], [/Failed to fetch|network/i, 'নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন'], [/rate limit/i, 'ইমেইল সীমা পার হয়েছে। Supabase-এ "Confirm email" বন্ধ আছে কিনা দেখুন এবং ১ ঘণ্টা পরে আবার চেষ্টা করুন।'], [/is invalid/i, 'এই মোবাইল/ইমেইল গ্রহণযোগ্য নয়। config.js-এর authEmailDomain ঠিক আছে কিনা দেখুন।']];
+  /* লগইন টোকেনের মেয়াদ শেষ হলে: আগে নিজে নবায়নের চেষ্টা, না হলে লগইনে ফেরত */
+  let renewing = false;
+  async function expired() {
+    if (renewing) return; renewing = true;
+    try {
+      const {data, error} = await sb.auth.refreshSession();
+      if (!error && data.session) { toast('সেশন নবায়ন হয়েছে'); if (PC.refresh) PC.refresh(); }
+      else { await sb.auth.signOut(); alert('আপনার লগইন সেশনের মেয়াদ শেষ হয়েছে। আবার লগইন করুন।'); location.reload(); }
+    } finally { renewing = false; }
+  }
   function fail(e) {
     if (!e) return false;
-    const m = e.message || String(e), hit = ERR.find(x => x[0].test(m));
+    const m = e.message || String(e);
+    if (/JWT expired|invalid JWT|PGRST30[0-9]/i.test(m) || e.code === 'PGRST301') { expired(); return true; }
+    const hit = ERR.find(x => x[0].test(m));
     alert(hit ? hit[1] : m); return true;
   }
   /* q(promise): সফল হলে data ফেরায়, ভুল হলে alert দিয়ে undefined */
@@ -125,6 +137,10 @@
     return (await q(r)) || [];
   }
   const getSetting = async k => (await sb.from('settings').select('value').eq('key', k).maybeSingle()).data?.value;
+
+  /* টোকেন মেয়াদ শেষ হওয়ার আগেই নবায়ন (ট্যাব ব্যাকগ্রাউন্ডে থাকলেও ফিরে এলে) */
+  const keep = async () => { try { const {data: {session}} = await sb.auth.getSession(); if (session && session.expires_at * 1000 - Date.now() < 300000) await sb.auth.refreshSession(); } catch (e) {} };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) keep(); }); setInterval(keep, 120000);
 
   const PC = window.PC = {C, sb, h, $, tk, today, ymd, ft, esc, okUrl, wa, phoneEmail, toast, fail, q, modal, table, kpi, skeleton, btn, csv,
     compress, upload, pickImage, loadSite, saveContent, loadMe, branches, getSetting, site: C.defaults, me: null};
