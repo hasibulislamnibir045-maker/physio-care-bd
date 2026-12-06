@@ -38,3 +38,17 @@ body{background:#f3f8fa}
 .dl{display:block;font-size:.78rem}.up{color:#14703e}.dn{color:#9b1c1c}
 .ptitle{margin:18px 0 6px;color:var(--navy)}
 @media print{.side,.ptop,.noprint{display:none!important}.shell{position:static}#xm{overflow:visible;padding:0}}
+
+/* ডিউটি বক্স (তরল ভরে ওঠা), ক্যালেন্ডার */
+.bx{position:relative;height:110px;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#f1f8fa;margin:10px 0}
+.liq{position:absolute;left:0;right:0;bottom:0;height:0;background-color:var(--c);transition:height 1.6s cubic-bezier(.2,.8,.2,1);background-image:linear-gradient(120deg,rgba(255,255,255,.28) 25%,transparent 25% 50%,rgba(255,255,255,.28) 50% 75%,transparent 75%);background-size:30px 30px;animation:mv 1.4s linear infinite}
+@keyframes mv{to{background-position:30px 0}}
+.bt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;text-shadow:0 1px 3px #fff}.bt b{font-size:1.6rem;color:var(--navy)}
+.bx.full{border-color:#19a974;box-shadow:0 0 0 3px rgba(25,169,116,.25)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.pimg{width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--ice2);display:grid;place-items:center;flex:none}.pimg img{width:100%;height:100%;object-fit:cover}
+.scard h3{font-size:1rem}.scard .sub{font-size:.82rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.cal div{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:.8rem;background:#eef3f5;color:var(--muted);cursor:pointer}
+.cal .e{background:none;cursor:default}.cal .c1{background:#19a974;color:#fff}.cal .c75{background:#3b82f6;color:#fff}.cal .c5{background:#f4a340;color:#fff}.cal .c25{background:#f1d23a;color:#333}.cal .c0{background:#e45454;color:#fff}
+.calbox{background:#fff;border-radius:20px;padding:22px;width:min(480px,100%);max-height:92vh;overflow:auto}
