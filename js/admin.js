@@ -1,6 +1,6 @@
 /* অ্যাডমিন মডিউল (পার্ট ১): ড্যাশবোর্ড, অনুমোদন, সেন্টার, সেটিংস, খরচ, বুকিং, রিভিউ */
 (function () {
-  const {h, tk, today, ymd, esc, sb, q, modal, table, kpi, skeleton, btn, csv, toast, wa} = PC, mod = PC.mod, RL = PC.RL;
+  const {h, tk, today, ymd, esc, sb, q, modal, table, kpi, skeleton, btn, csv, toast, wa} = PC, mod = (PC.mod = PC.mod || {});
   const ar = x => x || [], n = x => Number(x || 0);
   const mrange = m => [m + '-01', m + '-' + String(new Date(+m.slice(0, 4), +m.slice(5), 0).getDate()).padStart(2, '0')];
   const COL = ['#0e9aa7', '#ff7a59', '#13547f', '#19a974', '#8b5cf6', '#f4a340'];
@@ -55,7 +55,7 @@
       adm ? q(sb.from('duty_logs').select('*,profiles(name)').eq('status', 'pending').order('day')) : []]);
     const ok = (fn, yes = 'অনুমোদন', no = 'বাতিল') => h('span', {}, btn(yes, () => fn(true), 'sm bg'), btn(no, () => fn(false), 'sm br'));
     box.replaceChildren(h('h4', {}, 'নতুন অ্যাকাউন্ট (' + tk(ar(us).length) + ')'),
-      table(['নাম', 'ধরন', 'সেন্টার', 'যোগাযোগ', ''], ar(us).map(u => [u.name, RL[u.role] + (u.designation || u.qualification ? ' – ' + (u.designation || u.qualification) : ''), u.branches?.name, u.phone,
+      table(['নাম', 'ধরন', 'সেন্টার', 'যোগাযোগ', ''], ar(us).map(u => [u.name, PC.RL[u.role] + (u.designation || u.qualification ? ' – ' + (u.designation || u.qualification) : ''), u.branches?.name, u.phone,
         ok(async y => { if (await q(sb.rpc('approve_user', {p_id: u.id, p_ok: y})) !== undefined) redo(); })]), 'অপেক্ষায় কেউ নেই'));
     if (!adm) return;
     box.append(h('h4', {class: 'ptitle'}, 'টাকা জমা (' + tk(ar(pay).length) + ')'), table(['তারিখ', 'সেন্টার', 'রোগী', 'টাকা', ''], ar(pay).map(p => [p.date, p.branches?.name, p.patients?.name, tk(p.amount) + ' ৳',
