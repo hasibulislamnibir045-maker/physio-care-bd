@@ -1,6 +1,6 @@
 /* অ্যাডমিন মডিউল (পার্ট ১): ড্যাশবোর্ড, অনুমোদন, সেন্টার, সেটিংস, খরচ, বুকিং, রিভিউ */
 (function () {
-  const {h, tk, today, ymd, esc, sb, q, modal, table, kpi, skeleton, btn, csv, toast, wa} = PC, mod = (PC.mod = PC.mod || {});
+  const {h, tk, today, ymd, esc, sb, q, modal, table, kpi, skeleton, btn, csv, toast, wa} = PC, mod = (PC.mod = PC.mod || {}), RL = new Proxy({}, {get: (t, k) => PC.RL[k]});
   const ar = x => x || [], n = x => Number(x || 0);
   const mrange = m => [m + '-01', m + '-' + String(new Date(+m.slice(0, 4), +m.slice(5), 0).getDate()).padStart(2, '0')];
   const COL = ['#0e9aa7', '#ff7a59', '#13547f', '#19a974', '#8b5cf6', '#f4a340'];
