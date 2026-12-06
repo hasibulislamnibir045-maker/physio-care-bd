@@ -10,6 +10,7 @@
       sb.from('public_team').select('*'), sb.from('reviews').select('name,rating,text').eq('status', 'approved').order('created_at', {ascending: false}).limit(12),
       sb.rpc('public_stats')]);
     window.BR = br;
+    if (PC.C.portalUrl) document.querySelectorAll('[data-portal]').forEach(a => { a.href = PC.C.portalUrl + (a.dataset.portal === 'register' ? '#register' : ''); });
     const safe = f => { try { f(); } catch (e) { console.error(e); } };
     [() => header(S), () => hero(S), () => about(S), () => daily(S), () => cartoons(), () => machines(S), () => centres(S, br), () => teamSec(team.data || []), () => videos(S), () => gallery(S), () => reviews(rev.data || []),
       () => stats(S, st.data), () => booking(S, br), () => footer(S), () => reveal(), () => spy()].forEach(safe);
