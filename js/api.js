@@ -26,7 +26,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const okUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
   const wa = m => 'https://wa.me/' + String(PC.site.whatsapp || '').replace(/\D/g, '') + (m ? '?text=' + encodeURIComponent(m) : '');
-  const phoneEmail = v => v.includes('@') ? v.trim().toLowerCase() : v.replace(/\D/g, '') + '@physio.app';
+  const phoneEmail = v => v.includes('@') ? v.trim().toLowerCase() : C.authEmailUser + '+' + v.replace(/\D/g, '') + '@' + C.authEmailDomain; // মোবাইল → ইউনিক বৈধ ইমেইল (Gmail plus-address)
 
   /* ---------- বার্তা ---------- */
   function toast(m) {
@@ -35,7 +35,7 @@
     setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 300); }, 2400);
   }
   const ERR = [[/Invalid login/i, 'মোবাইল বা পাসওয়ার্ড ঠিক নেই'], [/row-level security|permission denied/i, 'এই কাজের অনুমতি নেই'],
-    [/already registered|already been registered/i, 'এই মোবাইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে'], [/duplicate key/i, 'এই তথ্য আগেই আছে'], [/Failed to fetch|network/i, 'নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন']];
+    [/already registered|already been registered/i, 'এই মোবাইল/ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে'], [/duplicate key/i, 'এই তথ্য আগেই আছে'], [/Failed to fetch|network/i, 'নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন'], [/rate limit/i, 'ইমেইল সীমা পার হয়েছে। Supabase-এ "Confirm email" বন্ধ আছে কিনা দেখুন এবং ১ ঘণ্টা পরে আবার চেষ্টা করুন।'], [/is invalid/i, 'এই মোবাইল/ইমেইল গ্রহণযোগ্য নয়। config.js-এর authEmailDomain ঠিক আছে কিনা দেখুন।']];
   function fail(e) {
     if (!e) return false;
     const m = e.message || String(e), hit = ERR.find(x => x[0].test(m));
