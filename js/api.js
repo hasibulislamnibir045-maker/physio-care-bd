@@ -63,7 +63,7 @@
   }
   const table = (head, rows, empty = 'কোনো তথ্য নেই') => rows.length
     ? h('div', {class: 'tw'}, h('table', {}, h('thead', {}, h('tr', {}, head.map(x => h('th', {}, x)))),
-        h('tbody', {}, rows.map(r => h('tr', {}, r.map(c => h('td', {}, c ?? '')))))))
+        h('tbody', {}, rows.map(r => h('tr', {}, r.map((c, i) => h('td', {'data-label': head[i] || ''}, c ?? '')))))))
     : h('div', {class: 'empty'}, h('div', {}, '🗂'), h('p', {}, empty));
   const kpi = items => h('div', {class: 'kp'}, items.map(([ic, l, v, c]) => h('div', {class: 'k'}, h('i', {class: c || ''}, ic), h('div', {}, h('b', {}, v), h('span', {}, l)))));
   const skeleton = () => h('div', {class: 'sk'}, h('i'), h('i'), h('i'));
