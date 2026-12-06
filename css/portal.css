@@ -27,3 +27,14 @@ body{background:#f3f8fa}
   .side nav button{flex-direction:column;gap:0;padding:6px 12px;font-size:.7rem;white-space:nowrap;text-align:center}
   .ptop{padding:10px 14px}.ptop .date{display:none}#xm{padding:14px 14px 24px}
 }
+
+/* চার্ট ও অ্যাডমিন অংশ */
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+.bars i{flex:1;min-width:7px;background:linear-gradient(var(--teal),var(--navy));border-radius:5px 5px 0 0;transition:height .6s}
+.pies{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch}.pcard{flex:1;min-width:250px}
+.pie{width:120px;height:120px;border-radius:50%;position:relative;flex:none}.pie::after{content:'';position:absolute;inset:27%;background:#fff;border-radius:50%}
+.lg span{display:flex;gap:6px;align-items:center;font-size:.84rem}.lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.pend{background:#fff8e6;border:1px solid #f4d58a;border-radius:14px;padding:10px 14px;margin-bottom:14px}
+.dl{display:block;font-size:.78rem}.up{color:#14703e}.dn{color:#9b1c1c}
+.ptitle{margin:18px 0 6px;color:var(--navy)}
+@media print{.side,.ptop,.noprint{display:none!important}.shell{position:static}#xm{overflow:visible;padding:0}}
