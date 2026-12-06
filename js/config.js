@@ -2,6 +2,7 @@
 window.PC_CONFIG = {
   supabaseUrl: 'https://slqetjujdewmpxaavhvh.supabase.co',
   supabaseKey: 'sb_publishable_EmONOJmuIrWFFP8dR5KOtQ_q36zep2r', // publishable key – service_role কখনো নয়
+  portalUrl: '', // Blogger থেকে পোর্টালের লিংক: যেমন 'https://আপনার-সাইট.vercel.app/portal.html' (ফাঁকা থাকলে টেমপ্লেটের লিংকই থাকবে)
   bucket: 'media',
   tz: 'Asia/Dhaka',
   dayHours: 8,
