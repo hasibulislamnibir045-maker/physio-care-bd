@@ -45,12 +45,13 @@
       async (v, c) => { if (await q(sb.from('patients').update({name: v.name, phone: v.phone, package: v.pkg, total_sessions: +v.total || 0, fee: +v.fee || 0}).eq('id', p.id)) !== undefined) { c(); redo(); } });
     const pay = p => modal('টাকা জমা: ' + p.name, [{k: 'amount', l: 'টাকা', t: 'number'}], async (v, c) => { if (n(v.amount) <= 0) return alert('টাকার পরিমাণ দিন');
       if (await q(sb.from('payments').insert({patient_id: p.id, branch_id: branchId, amount: +v.amount, status: adm ? 'approved' : 'pending', created_by: me.id})) !== undefined) { c(); toast(adm ? '✅ হিসাবে যোগ হয়েছে' : 'এন্ট্রি হয়েছে, অ্যাডমিন অনুমোদন করবেন'); redo(); } });
+    const resetPw = p => modal('নতুন পাসওয়ার্ড: ' + p.name, [{k: 'pw', l: 'নতুন পাসওয়ার্ড (৬+)', t: 'password'}], async (v, c) => { if (await q(sb.rpc('admin_reset_password', {p_id: p.user_id, p_pass: v.pw})) !== undefined) { c(); toast('✅ পাসওয়ার্ড বদলেছে'); } });
     const srch = h('input', {placeholder: '🔍 নাম / ফোন খুঁজুন', style: 'max-width:230px'}), tb = h('div');
     const rows = () => ps.filter(p => (p.name + (p.phone || '')).toLowerCase().includes(srch.value.toLowerCase())).map(p => [
       h('span', {}, h('b', {}, p.name), h('br'), p.phone || 'ফোন নেই', h('br'), (p.package || '') + (p.total_sessions ? ' (' + tk(p.total_sessions) + ' সেশন)' : '')),
       ths && ths.length ? therCell(p) : 'থেরাপিস্ট নেই', ar(sm[p.id]).map(s => PC.sessChip(s, true, redo)),
       adm ? h('span', {}, 'ফি ' + tk(p.fee), h('br'), 'জমা ' + tk(p.paid), h('br'), 'বাকি ' + tk(p.due), p.pending_amt > 0 ? h('div', {}, '⏳ অপেক্ষমাণ ' + tk(p.pending_amt)) : null) : (p.pending_amt > 0 ? '⏳ ' + tk(p.pending_amt) + ' ৳ অপেক্ষমাণ' : ''),
-      h('span', {}, btn('+সেশন', () => PC.addSession(p, ths, redo), 'sm'), btn('+টাকা', () => pay(p), 'sm'), btn('📝 Rx', () => PC.rxAdd(p, ths, me), 'sm b2'), btn('📄', () => PC.rxView(p), 'sm'), btn('✏️', () => edit(p), 'sm'))]);
+      h('span', {}, btn('+সেশন', () => PC.addSession(p, ths, redo), 'sm'), btn('+টাকা', () => pay(p), 'sm'), btn('📝 Rx', () => PC.rxAdd(p, ths, me), 'sm b2'), btn('📄', () => PC.rxView(p), 'sm'), btn('✏️', () => edit(p), 'sm'), p.user_id ? btn('🔑', () => resetPw(p), 'sm') : null)]);
     const draw = () => tb.replaceChildren(table(['রোগী', 'থেরাপিস্ট', 'সেশন', 'টাকা', ''], rows(), 'কোনো রোগী নেই'));
     srch.oninput = draw;
     box.replaceChildren(h('div', {class: 'row'}, h('b', {}, tk(ps.length) + ' জন রোগী'), srch,
