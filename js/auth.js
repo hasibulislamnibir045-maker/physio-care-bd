@@ -73,13 +73,9 @@
       if (v.pw.length < 6) return alert('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর হতে হবে');
       if (v.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return alert('সঠিক ইমেইল দিন');
       const em = v.email ? v.email.toLowerCase() : phoneEmail(v.phone);
-      const {data, error} = await sb.auth.signUp({email: em, password: v.pw});
-      if (fail(error)) return;
-      if (!data.session) return alert('Supabase-এ Authentication > Providers > Email > "Confirm email" বন্ধ করুন, তারপর আবার চেষ্টা করুন।');
-      const r = await sb.from('profiles').insert({id: data.user.id, name: v.name, phone: v.phone, email: v.email ? v.email.toLowerCase() : null, branch_id: v.branch, role: v.role, status: 'pending',
-        designation: v.role === 'patient' ? null : v.des, qualification: v.role === 'therapist' ? v.des : null});
+      const r = await sb.rpc('register_user', {p_name: v.name, p_phone: v.phone, p_login: em, p_email: v.email || null, p_branch: v.branch, p_role: v.role, p_des: v.des || null, p_pass: v.pw});
       if (fail(r.error)) return;
-      close(); await sb.auth.signOut();
+      close();
       alert('রেজিস্ট্রেশন জমা হয়েছে। অনুমোদনের পর ' + (v.email ? 'আপনার ইমেইল (' + v.email + ')' : 'মোবাইল নম্বর') + ' দিয়ে লগইন করতে পারবেন।');
     }, 'জমা দিন');
   }
