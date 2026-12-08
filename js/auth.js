@@ -1,17 +1,17 @@
 /* ফিজিও কেয়ার – লগইন, রেজিস্ট্রেশন ও পোর্টাল শেল। মডিউলগুলো PC.mod.<নাম> = (box, me) => {...} দিয়ে নিজেদের যোগ করে। */
 (function () {
-  const {h, $, sb, q, fail, modal, toast, skeleton, phoneEmail, btn} = PC, app = $('app');
+  const {h, $, sb, q, fail, modal, toast, skeleton, phoneEmail, loginIds, btn} = PC, app = $('app');
   PC.mod = PC.mod || {};
   PC.RL = {admin: 'অ্যাডমিন', branch: 'সেন্টার ম্যানেজার', therapist: 'থেরাপিস্ট', staff: 'স্টাফ', patient: 'রোগী'};
   const RL = PC.RL;
 
   /* রোল অনুযায়ী মেনু: [আইকন, নাম, মডিউলের নাম] */
   const NAV = {
-    admin: [['📊', 'ড্যাশবোর্ড', 'adminDash'], ['📅', 'অ্যাপয়েন্টমেন্ট', 'appts'], ['🟢', 'ডিউটি', 'duty'], ['🧑‍🤝‍🧑', 'রোগী', 'patientsAdmin'], ['👥', 'স্টাফ', 'staff'], ['🔐', 'অ্যাকাউন্ট', 'accounts'],
+    admin: [['📋', 'হাজিরা খাতা', 'attendance'], ['📊', 'ড্যাশবোর্ড', 'adminDash'], ['📅', 'অ্যাপয়েন্টমেন্ট', 'appts'], ['🟢', 'ডিউটি', 'duty'], ['🧑‍🤝‍🧑', 'রোগী', 'patientsAdmin'], ['👥', 'স্টাফ', 'staff'], ['🔐', 'অ্যাকাউন্ট', 'accounts'],
       ['💼', 'বেতন', 'pay'], ['💸', 'খরচ', 'expenses'], ['✅', 'অনুমোদন', 'approvals'], ['💬', 'বুকিং', 'bookings'], ['⭐', 'রিভিউ', 'reviews'],
       ['🖼', 'সাইট এডিট', 'siteEditor'], ['🏥', 'সেন্টার', 'branches'], ['⚙️', 'সেটিংস', 'settings']],
-    branch: [['🏠', 'হোম', 'branchDash'], ['📅', 'অ্যাপয়েন্টমেন্ট', 'appts'], ['🧑‍🤝‍🧑', 'রোগী', 'patientsBranch'], ['👥', 'স্টাফ', 'staff'], ['✅', 'অনুমোদন', 'approvals'], ['💬', 'বুকিং', 'bookings']],
-    therapist: [['🏠', 'হোম', 'therDash'], ['🟢', 'ডিউটি', 'myDuty'], ['🧑‍🤝‍🧑', 'আমার রোগী', 'myPatients']],
+    branch: [['📋', 'হাজিরা খাতা', 'attendance'], ['🏠', 'হোম', 'branchDash'], ['📅', 'অ্যাপয়েন্টমেন্ট', 'appts'], ['🧑‍🤝‍🧑', 'রোগী', 'patientsBranch'], ['👥', 'স্টাফ', 'staff'], ['✅', 'অনুমোদন', 'approvals'], ['💬', 'বুকিং', 'bookings']],
+    therapist: [['📋', 'হাজিরা', 'attendance'], ['🏠', 'হোম', 'therDash'], ['🟢', 'ডিউটি', 'myDuty'], ['🧑‍🤝‍🧑', 'আমার রোগী', 'myPatients']],
     staff: [['🟢', 'ডিউটি', 'myDuty']],
     patient: [['🩺', 'চিকিৎসা', 'myCare'], ['📄', 'প্রেসক্রিপশন', 'myRx'], ['⭐', 'রিভিউ', 'myReview']]
   };
@@ -32,7 +32,8 @@
       if (!p.value.trim() || !w.value) { alert('মোবাইল ও পাসওয়ার্ড দিন'); return; }
       b.disabled = true;
       try {
-        const {data, error} = await sb.auth.signInWithPassword({email: phoneEmail(p.value), password: w.value});
+        let data, error;
+        for (const email of loginIds(p.value.trim())) { ({data, error} = await sb.auth.signInWithPassword({email, password: w.value})); if (!error || !/Invalid login/i.test(error.message)) break; }
         if (fail(error)) return;
         const {data: pr} = await sb.from('profiles').select('status').eq('id', data.user.id).maybeSingle();
         if (!pr || pr.status !== 'active') {
@@ -86,6 +87,7 @@
     if (me.role === 'branch' && (await PC.getSetting('duty_approver')) === 'branch') nav = nav.concat([['🟢', 'ডিউটি অনুমোদন', 'dutyApprove']]);
     const menu = h('nav'), title = h('h2'), main = h('main', {id: 'xm'});
     const open = i => {
+      document.querySelectorAll('.ov,.ctip').forEach(x => x.remove());
       [...menu.children].forEach((x, k) => x.classList.toggle('on', k === i));
       const [ic, lb, key] = nav[i]; title.textContent = ic + ' ' + lb;
       const run = async () => {

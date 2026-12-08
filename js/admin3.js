@@ -33,7 +33,7 @@
     const [fin, ses, ths] = await Promise.all([q(sb.from('patient_fin').select('*').eq('branch_id', branchId).order('name')), q(sb.from('patients').select('id,sessions(*)').eq('branch_id', branchId)),
       q(sb.from('profiles').select('id,name').eq('role', 'therapist').eq('status', 'active').eq('branch_id', branchId).order('name'))]);
     const sm = {}; ar(ses).forEach(p => { sm[p.id] = ar(p.sessions).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))); });
-    const tn = {}; ar(ths).forEach(t => { tn[t.id] = t.name; }), ps = ar(fin);
+    const tn = {}, ps = ar(fin); ar(ths).forEach(t => { tn[t.id] = t.name; });
     function therCell(p) {
       let ids = ar(p.therapist_ids).slice(0, 5); const bx = h('div', {class: 'tchips'});
       const save = async () => { if (await q(sb.from('patients').update({therapist_ids: ids}).eq('id', p.id)) !== undefined) { p.therapist_ids = ids; toast('✅ সংরক্ষিত'); } draw(); };
@@ -44,7 +44,7 @@
     const edit = p => modal('রোগীর তথ্য: ' + p.name, [{k: 'name', l: 'নাম', v: p.name}, {k: 'phone', l: 'মোবাইল', v: p.phone}, {k: 'pkg', l: 'প্যাকেজ', v: p.package}, {k: 'total', l: 'মোট সেশন', t: 'number', v: p.total_sessions}, {k: 'fee', l: 'মোট ফি (৳)', t: 'number', v: p.fee}],
       async (v, c) => { if (await q(sb.from('patients').update({name: v.name, phone: v.phone, package: v.pkg, total_sessions: +v.total || 0, fee: +v.fee || 0}).eq('id', p.id)) !== undefined) { c(); redo(); } });
     const pay = p => modal('টাকা জমা: ' + p.name, [{k: 'amount', l: 'টাকা', t: 'number'}], async (v, c) => { if (n(v.amount) <= 0) return alert('টাকার পরিমাণ দিন');
-      if (await q(sb.from('payments').insert({patient_id: p.id, branch_id: branchId, amount: +v.amount, status: adm ? 'approved' : 'pending', created_by: me.id})) !== undefined) { c(); toast(adm ? '✅ হিসাবে যোগ হয়েছে' : 'এন্ট্রি হয়েছে, অ্যাডমিন অনুমোদন করবেন'); redo(); } });
+      if (await q(sb.from('payments').insert({patient_id: p.id, branch_id: branchId, amount: +v.amount, status: adm ? 'approved' : 'pending', created_by: me.id, date: today()})) !== undefined) { c(); toast(adm ? '✅ হিসাবে যোগ হয়েছে' : 'এন্ট্রি হয়েছে, অ্যাডমিন অনুমোদন করবেন'); redo(); } });
     const resetPw = p => modal('নতুন পাসওয়ার্ড: ' + p.name, [{k: 'pw', l: 'নতুন পাসওয়ার্ড (৬+)', t: 'password'}], async (v, c) => { if (await q(sb.rpc('admin_reset_password', {p_id: p.user_id, p_pass: v.pw})) !== undefined) { c(); toast('✅ পাসওয়ার্ড বদলেছে'); } });
     const srch = h('input', {placeholder: '🔍 নাম / ফোন খুঁজুন', style: 'max-width:230px'}), tb = h('div');
     const rows = () => ps.filter(p => (p.name + (p.phone || '')).toLowerCase().includes(srch.value.toLowerCase())).map(p => [

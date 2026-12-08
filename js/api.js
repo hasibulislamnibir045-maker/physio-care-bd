@@ -26,7 +26,11 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const okUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
   const wa = m => 'https://wa.me/' + String(PC.site.whatsapp || '').replace(/\D/g, '') + (m ? '?text=' + encodeURIComponent(m) : '');
-  const phoneEmail = v => v.includes('@') ? v.trim().toLowerCase() : C.authEmailUser + '+' + v.replace(/\D/g, '') + '@' + C.authEmailDomain; // মোবাইল → ইউনিক বৈধ ইমেইল (Gmail plus-address)
+  const digits = v => String(v || '').replace(/[০-৯]/g, c => '০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/\D/g, '').replace(/^88(?=01)/, '');
+  const waNum = v => { const d = digits(v); return d.startsWith('0') ? '88' + d : d; };
+  const phoneEmail = v => v.includes('@') ? v.trim().toLowerCase() : digits(v) + '@physio.app'; // মোবাইল → লগইন আইডি
+  /* লগইনের সম্ভাব্য আইডি: কিছু অ্যাকাউন্ট ভুল কনফিগের সময়ে 'undefined+…@undefined' হিসেবে খোলা হয়েছিল */
+  const loginIds = v => v.includes('@') ? [phoneEmail(v)] : [phoneEmail(v), 'undefined+' + v.replace(/\D/g, '') + '@undefined'];
 
   /* ---------- বার্তা ---------- */
   function toast(m) {
@@ -35,7 +39,7 @@
     setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 300); }, 2400);
   }
   const ERR = [[/Invalid login/i, 'মোবাইল বা পাসওয়ার্ড ঠিক নেই'], [/row-level security|permission denied/i, 'এই কাজের অনুমতি নেই'],
-    [/already registered|already been registered/i, 'এই মোবাইল/ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে'], [/duplicate key/i, 'এই তথ্য আগেই আছে'], [/Failed to fetch|network/i, 'নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন'], [/rate limit/i, 'ইমেইল সীমা পার হয়েছে। Supabase-এ "Confirm email" বন্ধ আছে কিনা দেখুন এবং ১ ঘণ্টা পরে আবার চেষ্টা করুন।'], [/is invalid/i, 'এই মোবাইল/ইমেইল গ্রহণযোগ্য নয়। config.js-এর authEmailDomain ঠিক আছে কিনা দেখুন।']];
+    [/already registered|already been registered/i, 'এই মোবাইল/ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে'], [/duplicate key/i, 'এই তথ্য আগেই আছে'], [/Failed to fetch|network/i, 'নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন'], [/rate limit/i, 'ইমেইল সীমা পার হয়েছে। Supabase-এ "Confirm email" বন্ধ আছে কিনা দেখুন এবং ১ ঘণ্টা পরে আবার চেষ্টা করুন।'], [/is invalid/i, 'এই মোবাইল/ইমেইল গ্রহণযোগ্য নয়।']];
   /* লগইন টোকেনের মেয়াদ শেষ হলে: আগে নিজে নবায়নের চেষ্টা, না হলে লগইনে ফেরত */
   let renewing = false;
   async function expired() {
@@ -142,6 +146,6 @@
   const keep = async () => { try { const {data: {session}} = await sb.auth.getSession(); if (session && session.expires_at * 1000 - Date.now() < 300000) await sb.auth.refreshSession(); } catch (e) {} };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) keep(); }); setInterval(keep, 120000);
 
-  const PC = window.PC = {C, sb, h, $, tk, today, ymd, ft, esc, okUrl, wa, phoneEmail, toast, fail, q, modal, table, kpi, skeleton, btn, csv,
+  const PC = window.PC = {C, sb, h, $, tk, today, ymd, ft, esc, okUrl, wa, waNum, digits, phoneEmail, loginIds, toast, fail, q, modal, table, kpi, skeleton, btn, csv,
     compress, upload, pickImage, loadSite, saveContent, loadMe, branches, getSetting, site: C.defaults, me: null};
 })();
