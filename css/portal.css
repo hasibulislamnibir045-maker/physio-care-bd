@@ -95,17 +95,38 @@ tbody tr:hover td{background:#fafdfe}
 }
 
 /* ===== হাজিরা খাতা ===== */
-.abar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.atabs{display:flex;gap:6px;overflow-x:auto;padding:6px;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:999px;scrollbar-width:none}
+.ahero{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 26px;border-radius:24px;color:#fff;background:radial-gradient(420px 220px at 88% 0,rgba(255,255,255,.16),transparent 70%),linear-gradient(125deg,#0b3a5b,#13547f 55%,#0e9aa7);box-shadow:0 16px 36px rgba(11,58,91,.22)}
+.ah-l>small{opacity:.8;letter-spacing:.02em}.ahero h2{font-size:clamp(1.35rem,3vw,1.9rem);margin:0 0 4px}
+.ahero select,.ahero input[type=date]{width:auto;background:rgba(255,255,255,.96);border:0;padding:6px 12px;border-radius:999px}
+.ahero .dnav{display:inline-flex;align-items:center;gap:6px}.dnav .btn{border:0;background:rgba(255,255,255,.18);color:#fff;min-width:36px}
+.ahero .b2{margin-top:6px;box-shadow:0 8px 20px rgba(255,122,89,.4)}
+.hring{display:flex;align-items:center;gap:18px}.hring:empty{display:none}
+.ring{width:118px;height:118px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#5ee0b0 calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
+.ring::before{content:'';grid-area:1/1;width:92px;height:92px;border-radius:50%;background:#12527a}.ring b{grid-area:1/1;position:relative;font-size:1.55rem}
+.hring small{display:block;opacity:.78;font-size:.8rem;line-height:1.4}.hring div>b{display:block;font-size:1.25rem;line-height:1.35}
+.atabs{display:flex;gap:6px;overflow-x:auto;padding:6px;margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:999px;scrollbar-width:none}
 .atabs .btn{flex:1 0 auto;border-color:transparent}
-.asearch{max-width:420px}
-.ptgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
-.pt,.ab{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(11,58,91,.05)}
-.pt{display:flex;flex-direction:column;gap:8px;border-top:5px solid #cbd9df}.pt.p{border-top-color:#0f9d6e}.pt.u{border-top-color:#d98200}.pt.a{border-top-color:#d64550}
-.pt-h{display:flex;gap:10px;align-items:center}.pt b,.ab b{display:block;color:var(--navy);line-height:1.3}.pt small,.ab small{display:block;color:var(--muted);font-size:.8rem;line-height:1.5}
-.av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--teal),var(--navy2))}
-.pt-t{display:flex;flex-wrap:wrap;gap:5px}.pt-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tag{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.78rem;background:#eef3f5;color:#3d5563}
+.ftiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-bottom:14px}
+.ft{--c:#13547f;text-align:left;font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;transition:.15s}
+.ft b{display:block;font-size:1.6rem;line-height:1.25;color:var(--c)}.ft span{font-size:.82rem;color:var(--muted)}
+.ft.p{--c:#0f9d6e}.ft.w{--c:#5b7482}.ft.a{--c:#d64550}.ft.n{--c:#c2417f}.ft.u{--c:#b86e00}
+.ft:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(11,58,91,.08)}.ft.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);box-shadow:inset 0 -3px 0 var(--c)}
+.asearch{border-radius:999px;padding:12px 20px;background:#fff;margin-bottom:12px}
+.ptlist{display:grid;gap:10px}
+.pt,.ab{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 4px 14px rgba(11,58,91,.05)}
+.pt{--c:#a9bcc6;display:grid;grid-template-columns:minmax(220px,1fr) auto 112px;grid-template-areas:'who money state' 'act act act';gap:10px 22px;align-items:center;position:relative;overflow:hidden}
+.pt::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.pt.p{--c:#0f9d6e}.pt.u{--c:#d98200}.pt.a{--c:#d64550}
+.pt-h{grid-area:who;display:flex;gap:12px;align-items:center;min-width:0}.pt-i{min-width:0}.pt-n{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pt b,.ab b{color:var(--navy);line-height:1.3}.ab b{display:block}.pt-n>b{font-size:1.08rem}.pt small,.ab small{display:block;color:var(--muted);font-size:.8rem;line-height:1.55}
+.pt-m{grid-area:money;display:flex;gap:10px}.mny{min-width:100px;padding:6px 14px;border-radius:12px;background:#f3f7f9}.pt .mny b{display:block;font-size:1.1rem}
+.mny.ok{background:#e5f6ef}.pt .mny.ok b{color:#0a6b4a}.mny.warn{background:#fdf1dc}.pt .mny.warn b{color:#8a5200}
+.pt-s{grid-area:state;text-align:center}.state{display:block;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 13%,#fff)}.pt.w .state{color:#4b6371}.pt.u .state{color:#8a5200}
+.pt-a{grid-area:act;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px dashed var(--line)}.pt-a .ghost{border-color:transparent;background:none;color:var(--muted)}.pt-a .ghost:hover{background:var(--ice)}
+@media(min-width:1280px){.pt{grid-template-columns:minmax(240px,1fr) auto 112px minmax(0,auto);grid-template-areas:'who money state act'}.pt-a{border:0;padding:0;justify-content:flex-end;max-width:330px}}
+.av{width:48px;height:48px;flex:none;border-radius:16px;display:grid;place-items:center;font-weight:700;font-size:1.15rem;color:#fff;background:linear-gradient(135deg,var(--teal),var(--navy2))}
+.pt-t{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.76rem;background:#eef3f5;color:#3d5563}
 .tag.ok{background:#dcf4ea;color:#0a6b4a}.tag.warn{background:#fdefd6;color:#8a5200}.tag.bad{background:#fde3e5;color:#a3222e}.tag.new{background:#fbe3ef;color:#8f2459}
 .alist{display:grid;gap:10px}.ab{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-left:5px solid #d64550}.ab .av{background:linear-gradient(135deg,#d64550,#8f2430)}.ab-i{flex:1;min-width:170px}
 .charts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.chart{min-width:0}.chart.wide{grid-column:1/-1}.chart:hover{transform:none}
@@ -114,4 +135,8 @@ tbody tr:hover td{background:#fafdfe}
 .grid-l{stroke:#e8eef1}.ax{font-size:11px;fill:var(--muted)}
 .clg{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:.84rem}.clg span{display:flex;align-items:center;gap:6px}.clg i{width:11px;height:11px;border-radius:3px}
 .ctip{position:fixed;z-index:1500;max-width:260px;background:var(--navy);color:#fff;font-size:.82rem;padding:6px 10px;border-radius:10px;pointer-events:none}
-@media(max-width:700px){.atabs{border-radius:16px}.abar>.btn{width:100%}.asearch{max-width:none}}
+@media(max-width:700px){
+  .ahero{padding:18px;gap:14px}.ah-l{width:100%}.ahero .b2{width:100%}.hring{width:100%;justify-content:center}.ring{width:96px;height:96px}.ring::before{width:74px;height:74px}
+  .atabs{border-radius:16px}.ftiles{grid-template-columns:repeat(3,1fr);gap:8px}.ft{padding:8px 10px}.ft b{font-size:1.3rem}.ft span{font-size:.74rem}
+  .pt{grid-template-columns:1fr auto;grid-template-areas:'who who' 'money state' 'act act';padding:14px}.mny{min-width:0}.pt-a .btn{flex:1 1 40%}
+}

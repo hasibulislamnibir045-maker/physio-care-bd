@@ -58,7 +58,7 @@
     const brs = adm ? await PC.branches() : [];
     if (adm && !brs.length) return void box.replaceChildren(table([], [], 'আগে "সেন্টার" মেনু থেকে একটি সেন্টার যোগ করুন'));
     let br = adm ? brs[0].id : me.branch_id, d = today(), tab = 'day', rows = [], filter = 'all', seq = 0;
-    const head = h('div'), tabs = h('div', {class: 'atabs'}), body = h('div');
+    const head = h('div'), tabs = h('div', {class: 'atabs'}), body = h('div'), ring = h('div', {class: 'hring'});
     const TABS = [['day', '📋 হাজিরা'], ['absent', '🚫 অনুপস্থিত'], ...(ther ? [] : [['due', '🧾 বকেয়া']]), ['book', '📒 খাতা'], ['chart', '📊 বিশ্লেষণ']];
     const rpc = (f, a) => q(sb.rpc(f, a));
     const act = async (f, a, msg) => { if (await rpc(f, a) === undefined) return false; toast(msg); await load(); return true; };
@@ -85,40 +85,51 @@
       if (await act('att_new_patient', {p_name: v.name, p_phone: v.phone, p_dx: v.dx, p_visit_fee: n(v.visit), p_package_fee: n(v.pack), p_paid: n(v.paid), p_branch: br}, '✅ নতুন রোগী যোগ হলো')) { d = today(); close(); load(); }
     }, 'যোগ করুন');
 
-    /* অবস্থা অনুযায়ী ব্যাজ */
-    const badges = p => [p.status === 'present' ? h('span', {class: 'tag ok'}, '✔ উপস্থিত' + (p.at ? ' ' + ft(p.at) : '')) : p.status === 'absent' ? h('span', {class: 'tag bad'}, '✖ অনুপস্থিত') : h('span', {class: 'tag'}, '… আসেননি এখনো'),
-      p.is_new ? h('span', {class: 'tag new'}, '★ নতুন') : null,
-      !ther && n(p.paid_today) > 0 ? h('span', {class: 'tag ok'}, '৳ ' + tk(p.paid_today) + ' দিয়েছেন' + (n(p.pending_today) > 0 ? ' (অনুমোদন বাকি)' : '')) : null,
-      !ther && n(p.due) > 0 ? h('span', {class: 'tag warn'}, 'বকেয়া ' + tk(p.due) + ' ৳') : null,
-      n(p.gap) > 0 && p.status !== 'present' ? h('span', {class: 'tag bad'}, tk(p.gap) + ' দিন গ্যাপ') : null];
+    /* রোগীর সারি: পরিচয় | টাকার হিসাব | অবস্থা | বাটন */
+    const money = (label, value, cls) => h('div', {class: 'mny ' + (cls || '')}, h('small', {}, label), h('b', {}, value));
     function card(p) {
       const can = !ther || d === today(), st = p.status;
-      return h('div', {class: 'pt ' + (st === 'present' ? (n(p.due) > 0 && !(n(p.paid_today) > 0) ? 'u' : 'p') : st === 'absent' ? 'a' : '')},
-        h('div', {class: 'pt-h'}, h('div', {class: 'av'}, initials(p.name)), h('div', {}, h('b', {}, p.name), h('small', {}, [p.dx, p.phone].filter(Boolean).join(' • ') || '—'),
-          h('small', {}, 'সেশন ' + tk(p.visits) + (p.last_visit ? ' • আগে এসেছেন ' + dmy(p.last_visit) : '') + (p.staff ? ' • ' + p.staff : '')))),
-        h('div', {class: 'pt-t'}, badges(p)),
+      const cls = st === 'present' ? (n(p.due) > 0 && !(n(p.paid_today) > 0) ? 'u' : 'p') : st === 'absent' ? 'a' : 'w';
+      const state = {p: 'উপস্থিত', u: 'উপস্থিত', a: 'অনুপস্থিত', w: 'আসেননি এখনো'}[cls];
+      return h('article', {class: 'pt ' + cls},
+        h('div', {class: 'pt-h'}, h('div', {class: 'av'}, initials(p.name)), h('div', {class: 'pt-i'},
+          h('div', {class: 'pt-n'}, h('b', {}, p.name), p.is_new ? h('span', {class: 'tag new'}, 'নতুন') : null, n(p.gap) > 0 && st !== 'present' ? h('span', {class: 'tag bad'}, tk(p.gap) + ' দিন গ্যাপ') : null),
+          h('small', {}, [p.dx, p.phone].filter(Boolean).join(' • ') || 'রোগ ও ফোন দেওয়া হয়নি'),
+          h('small', {}, 'সেশন ' + tk(p.visits) + (p.last_visit ? ' • আগে এসেছেন ' + dmy(p.last_visit) : '') + (p.staff ? ' • স্টাফ: ' + p.staff : '')))),
+        ther ? null : h('div', {class: 'pt-m'},
+          money(n(p.pending_today) > 0 ? 'জমা (অনুমোদন বাকি)' : d === today() ? 'আজ জমা' : 'ওই দিন জমা', tk(p.paid_today) + ' ৳', n(p.paid_today) > 0 ? 'ok' : ''),
+          money('বকেয়া', tk(p.due) + ' ৳', n(p.due) > 0 ? 'warn' : '')),
+        h('div', {class: 'pt-s'}, h('span', {class: 'state'}, state), st === 'present' && p.at ? h('small', {}, ft(p.at)) : null),
         can ? h('div', {class: 'pt-a'},
           st !== 'present' ? btn('✔ উপস্থিত', () => mark(p, 'present'), 'sm bg') : null,
           st === 'waiting' ? btn('✖ অনুপস্থিত', () => mark(p, 'absent'), 'sm br') : null,
           !ther ? btn('৳ টাকা নিন', () => pay(p), 'sm b2') : null,
-          !ther && st !== 'waiting' ? btn('↺ বাতিল', () => { if (confirm(p.name + '-এর এই দিনের হাজিরা মুছবেন? (জমা টাকা থেকে যাবে)')) mark(p, 'clear'); }, 'sm') : null,
-          !ther ? btn('✏️', () => edit(p), 'sm') : null) : null);
+          !ther && st !== 'waiting' ? btn('↺ বাতিল', () => { if (confirm(p.name + '-এর এই দিনের হাজিরা মুছবেন? (জমা টাকা থেকে যাবে)')) mark(p, 'clear'); }, 'sm ghost') : null,
+          !ther ? btn('✏️ এডিট', () => edit(p), 'sm ghost') : null) : null);
+    }
+
+    /* হেডারের গোল অগ্রগতি */
+    function drawRing() {
+      const P = rows.filter(p => p.status === 'present').length, pc = rows.length ? Math.round(P / rows.length * 100) : 0;
+      ring.replaceChildren(h('div', {class: 'ring', style: '--p:' + pc}, h('b', {}, tk(pc) + '%')),
+        h('div', {}, h('small', {}, 'উপস্থিতি'), h('b', {}, tk(P) + ' / ' + tk(rows.length) + ' জন'),
+          ther ? null : [h('small', {}, d === today() ? 'আজকের জমা' : 'ওই দিনের জমা'), h('b', {}, tk(sum(rows, 'paid_today')) + ' ৳')]));
     }
 
     function dayView() {
-      const P = rows.filter(p => p.status === 'present'), A = rows.filter(p => p.status === 'absent'), W = rows.filter(p => p.status === 'waiting');
-      const srch = h('input', {type: 'search', placeholder: '🔍 নাম / ফোন / রোগ দিয়ে খুঁজুন', class: 'asearch'}), grid = h('div', {class: 'ptgrid'}), chips = h('div', {class: 'row'});
-      const F = [['all', 'সবাই', () => true], ['waiting', 'আসেননি এখনো', p => p.status === 'waiting'], ['present', 'উপস্থিত', p => p.status === 'present'], ['new', 'নতুন', p => p.is_new], ...(ther ? [] : [['due', 'বকেয়া আছে', p => n(p.due) > 0]])];
+      const srch = h('input', {type: 'search', placeholder: '🔍 নাম / ফোন / রোগ দিয়ে খুঁজুন', class: 'asearch'}), grid = h('div', {class: 'ptlist'}), tiles = h('div', {class: 'ftiles'});
+      const F = [['all', 'সবাই', () => true, ''], ['present', 'উপস্থিত', p => p.status === 'present', 'p'], ['waiting', 'আসেননি এখনো', p => p.status === 'waiting', 'w'], ['absent', 'অনুপস্থিত', p => p.status === 'absent', 'a'],
+        ['new', 'নতুন', p => p.is_new, 'n'], ...(ther ? [] : [['due', 'বকেয়া আছে', p => n(p.due) > 0, 'u']])];
+      if (!F.some(x => x[0] === filter)) filter = 'all';
       const draw = () => {
-        const k = srch.value.trim().toLowerCase(), f = F.find(x => x[0] === filter) || F[0], rank = {waiting: 0, present: 1, absent: 2};
+        const k = srch.value.trim().toLowerCase(), f = F.find(x => x[0] === filter), rank = {waiting: 0, present: 1, absent: 2};
         const list = rows.filter(p => f[2](p) && [p.name, p.phone, p.dx].join(' ').toLowerCase().includes(k)).sort((a, b) => rank[a.status] - rank[b.status] || a.name.localeCompare(b.name));
-        [...chips.children].forEach((c, i) => { c.classList.toggle('on', F[i][0] === filter); c.textContent = F[i][1] + ' ' + tk(rows.filter(F[i][2]).length); });
+        [...tiles.children].forEach((c, i) => c.classList.toggle('on', F[i][0] === filter));
         grid.replaceChildren(...(list.length ? list.map(card) : [h('div', {class: 'empty'}, rows.length ? 'এই তালিকায় কেউ নেই' : 'কোনো রোগী নেই। "নতুন রোগী" চেপে শুরু করুন।')]));
       };
-      F.forEach(f => chips.append(btn(f[1], () => { filter = f[0]; draw(); }, 'sm')));
+      F.forEach(([key, label, test, c]) => tiles.append(h('button', {type: 'button', class: 'ft ' + c, onclick: () => { filter = key; draw(); }}, h('b', {}, tk(rows.filter(test).length)), h('span', {}, label))));
       srch.oninput = draw;
-      body.replaceChildren(kpi([['👥', 'তালিকায় মোট', tk(rows.length)], ['✅', 'উপস্থিত', tk(P.length), 'g'], ['…', 'আসেননি এখনো', tk(W.length)], ['🚫', 'অনুপস্থিত', tk(A.length), 'r'], ['🆕', 'নতুন', tk(rows.filter(p => p.is_new).length), 'p'],
-        ...(ther ? [] : [['💰', 'আজকের জমা', tk(sum(rows, 'paid_today')) + ' ৳', 'g'], ['🧾', 'উপস্থিত কিন্তু টাকা দেননি', tk(P.filter(p => n(p.due) > 0 && !(n(p.paid_today) > 0)).length), 'o']])]), srch, chips, grid); draw();
+      drawRing(); body.replaceChildren(tiles, srch, grid); draw();
     }
 
     function absentView() {
@@ -180,8 +191,12 @@
       const dI = h('input', {type: 'date', value: d, max: today(), onchange: () => { d = dI.value && dI.value <= today() ? dI.value : today(); load(); }});
       const bS = adm ? h('select', {onchange: () => { br = bS.value; load(); }}, brs.map(b => h('option', {value: b.id}, b.name))) : null; if (bS) bS.value = br;
       const daily = tab === 'day' || tab === 'absent';
-      head.replaceChildren(h('div', {class: 'abar noprint'}, h('div', {class: 'row'}, bS, daily ? [btn('‹', () => { d = shift(d, -1); load(); }, 'sm'), dI, btn('›', () => { if (d < today()) { d = shift(d, 1); load(); } }, 'sm'), h('b', {}, d === today() ? 'আজ, ' + weekday(d) : weekday(d))] : null),
-        btn('+ নতুন রোগী', addNew, 'b2')));
+      ring.replaceChildren();
+      head.replaceChildren(h('div', {class: 'ahero noprint'}, h('div', {class: 'ah-l'},
+        h('small', {}, daily ? (d === today() ? 'আজকের হাজিরা' : 'আগের দিনের হাজিরা') : 'হাজিরা খাতা'),
+        h('h2', {}, new Date((daily ? d : today()) + 'T00:00:00').toLocaleDateString('bn-BD', {weekday: 'long', day: 'numeric', month: 'long'})),
+        h('div', {class: 'row'}, bS, daily ? h('span', {class: 'dnav'}, btn('‹', () => { d = shift(d, -1); load(); }, 'sm'), dI, btn('›', () => { if (d < today()) { d = shift(d, 1); load(); } }, 'sm')) : null),
+        btn('+ নতুন রোগী', addNew, 'b2')), ring));
       tabs.replaceChildren(...TABS.map(([k, l]) => btn(l, () => { tab = k; load(); }, 'sm' + (k === tab ? ' on' : ''))));
     }
     async function load() {
