@@ -75,8 +75,11 @@
       }, 'জমা নিন');
     }
     const edit = p => modal('রোগী: ' + p.name, [{k: 'dx', l: 'রোগ (Dx)', v: p.dx}, {k: 'fee', l: 'প্রতিদিনের ফি (প্যাকেজ রোগী হলে ০)', t: 'number', v: String(n(p.visit_fee))},
-      {k: 'on', l: 'চিকিৎসার অবস্থা', o: [['1', 'চলছে'], ['0', 'শেষ / আর আসবেন না']], v: p.att_end ? '0' : '1'}],
-    async (v, close) => { if (await act('att_patient_set', {p_patient: p.id, p_dx: v.dx, p_visit_fee: n(v.fee), p_active: v.on === '1'}, '✅ সংরক্ষিত')) close(); });
+      {k: 'on', l: 'চিকিৎসার অবস্থা', o: [['1', 'চলছে'], ['r', '💚 সুস্থ হয়েছেন (রিকভারি)'], ['0', 'বন্ধ করেছেন / আর আসবেন না']], v: p.att_end ? '0' : '1'}],
+    async (v, close) => {
+      if (v.on === 'r' && await rpc('att_recover', {p_patient: p.id, p_recovered: true}) === undefined) return;
+      if (v.on === '0') await sb.rpc('att_recover', {p_patient: p.id, p_recovered: false});
+      if (await act('att_patient_set', {p_patient: p.id, p_dx: v.dx, p_visit_fee: n(v.fee), p_active: v.on === '1'}, '✅ সংরক্ষিত')) close(); });
     const addNew = () => modal('🆕 নতুন রোগী (আজ উপস্থিত ধরা হবে)', [{k: 'name', l: 'নাম'}, {k: 'phone', l: 'মোবাইল', p: '01XXXXXXXXX'}, {k: 'dx', l: 'রোগ (Dx)'},
       ...(ther ? [] : [{k: 'visit', l: 'প্রতিদিনের ফি (৳)', t: 'number'}, {k: 'pack', l: 'অথবা প্যাকেজের মোট ফি (৳)', t: 'number'}, {k: 'paid', l: 'আজ কত দিলেন (৳)', t: 'number'}])],
     async (v, close) => {

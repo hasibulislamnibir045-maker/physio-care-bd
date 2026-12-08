@@ -6,14 +6,14 @@
   const hide = id => { const e = $(id); if (e) e.style.display = 'none'; };
 
   async function boot() {
-    const [S, br, team, rev, st] = await Promise.all([PC.loadSite(), PC.branches(),
+    const [S, br, team, rev, st, added] = await Promise.all([PC.loadSite(), PC.branches(),
       sb.from('public_team').select('*'), sb.from('reviews').select('name,rating,text').eq('status', 'approved').order('created_at', {ascending: false}).limit(12),
-      sb.rpc('public_stats')]);
+      sb.rpc('public_stats'), sb.rpc('pc_added')]);
     window.BR = br;
     if (PC.C.portalUrl) document.querySelectorAll('[data-portal]').forEach(a => { a.href = PC.C.portalUrl + (a.dataset.portal === 'register' ? '#register' : ''); });
     const safe = f => { try { f(); } catch (e) { console.error(e); } };
     [() => header(S), () => hero(S), () => about(S), () => daily(S), () => cartoons(), () => machines(S), () => centres(S, br), () => teamSec(team.data || []), () => videos(S), () => gallery(S), () => reviews(rev.data || []),
-      () => stats(S, st.data), () => booking(S, br), () => footer(S), () => reveal(), () => spy()].forEach(safe);
+      () => stats(S, st.data, added.data), () => booking(S, br), () => footer(S), () => reveal(), () => spy()].forEach(safe);
   }
 
   function header(S) {
@@ -112,10 +112,11 @@
     list.forEach(x => put('rg', h('div', {class: 'card rvw'}, h('div', {class: 'stars'}, '★'.repeat(x.rating) + '☆'.repeat(5 - x.rating)), h('p', {}, '“' + x.text + '”'), h('b', {}, x.name))));
   }
 
-  /* সংখ্যায় আমরা: ডাটাবেসের আসল সংখ্যা এলে সেটা, না এলে হাতে লেখা n */
-  function stats(S, real) {
+  /* সংখ্যায় আমরা: রোগী ও রিকভারি = হাতে লেখা n + নতুন যোগ হওয়া; বাকিগুলো ডাটাবেসের আসল সংখ্যা (না এলে n) */
+  function stats(S, real, added) {
     const list = S.stats || []; if (!list.length) return hide('stats'); const els = [];
-    list.forEach(s => { if (s.k && real && real[s.k] != null && +real[s.k] > 0) s.n = +real[s.k];
+    list.forEach(s => { if (s.k === 'patients' || s.k === 'recovered') s.n = (+s.n || 0) + (+(added || {})[s.k] || 0);
+      else if (s.k && real && real[s.k] != null && +real[s.k] > 0) s.n = +real[s.k];
       const b = h('b', {}, tk(0) + (s.suf || '')); put('sg', h('div', {class: 'msc'}, b, h('span', {}, s.l))); els.push([b, s]); });
     const run = () => els.forEach(([el, s]) => { const to = +s.n || 0; let t0; const step = t => { t0 = t0 || t; const p = Math.min(1, (t - t0) / 1600); el.textContent = tk(Math.round(to * (1 - Math.pow(1 - p, 3)))) + (s.suf || ''); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
     if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { run(); o.disconnect(); } }, {threshold: .25}); o.observe($('stats')); } else run();
