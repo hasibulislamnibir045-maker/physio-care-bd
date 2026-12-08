@@ -22,7 +22,7 @@
         ['💆', 'আজকের সেশন (সম্পন্ন/মোট)', tk(S.filter(x => x.status === 'complete').length) + ' / ' + tk(S.length)], ['💰', 'আজ জমা (অনুমোদিত)', tk(inc) + ' ৳', 'g'], ['⏳', 'অনুমোদনের অপেক্ষায় টাকা', tk(pen) + ' ৳', 'o']]),
       h('div', {class: 'grid2'}, h('div', {class: 'card'}, h('h4', {}, 'আজকের অ্যাপয়েন্টমেন্ট'), A.length ? A.slice(0, 7).map(x => li((x.time || '—') + '  ' + (x.name || ''), h('span', {style: 'color:' + (AS[x.status] || AS.Scheduled)[1]}, (AS[x.status] || AS.Scheduled)[0]))) : empty('আজ কোনো অ্যাপয়েন্টমেন্ট নেই')),
         h('div', {class: 'card'}, h('h4', {}, 'এখন ডিউটিতে (' + tk(on.length) + ')'), on.length ? on.map(l => li(l.profiles?.name || '', PC.ft(l.start_at) + ' থেকে')) : empty('এখন কেউ ডিউটিতে নেই'))),
-      h('h4', {class: 'ptitle'}, 'সবচেয়ে বেশি বকেয়া'), table(['রোগী', 'ফোন', 'বকেয়া', ''], ar(dues).map(x => [x.name, x.phone || '—', tk(x.due) + ' ৳', x.phone ? h('a', {class: 'btn sm b3', target: '_blank', rel: 'noopener', href: 'https://wa.me/88' + x.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(x.name + ', আপনার থেরাপির ' + x.due + ' টাকা বকেয়া আছে। — ' + PC.site.siteName)}, 'রিমাইন্ডার') : '']), 'কোনো বকেয়া নেই 🎉'));
+      h('h4', {class: 'ptitle'}, 'সবচেয়ে বেশি বকেয়া'), table(['রোগী', 'ফোন', 'বকেয়া', ''], ar(dues).map(x => [x.name, x.phone || '—', tk(x.due) + ' ৳', x.phone ? h('a', {class: 'btn sm b3', target: '_blank', rel: 'noopener', href: 'https://wa.me/' + PC.waNum(x.phone) + '?text=' + encodeURIComponent(x.name + ', আপনার থেরাপির ' + x.due + ' টাকা বকেয়া আছে। — ' + PC.site.siteName)}, 'রিমাইন্ডার') : '']), 'কোনো বকেয়া নেই 🎉'));
   };
 
   /* ---------- থেরাপিস্ট ---------- */

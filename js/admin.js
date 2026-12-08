@@ -38,7 +38,7 @@
       res.append(h('div', {class: 'pies', style: 'margin-top:14px'}, PC.pie(r.branches.map(x => ({l: x.branch, v: x.income})), 'সেন্টারভিত্তিক আয়'), PC.pie(r.branches.map(x => ({l: x.branch, v: x.expense})), 'সেন্টারভিত্তিক খরচ'), PC.pie(r.branches.map(x => ({l: x.branch, v: x.complete})), 'সম্পন্ন সেশন')));
       res.append(h('h4', {class: 'ptitle'}, 'সেন্টার তুলনা'), table(['সেন্টার', 'আয়', 'খরচ', 'নিট', 'সম্পন্ন', 'অনুপস্থিত', 'রোগী', 'বকেয়া'], r.branches.map(x => [x.branch, tk(x.income), tk(x.expense), tk(x.income - x.expense), tk(x.complete), tk(x.absent), tk(x.patients), tk(x.due)]), 'কোনো সেন্টার নেই'));
       if (r.dues.length) res.append(h('h4', {class: 'ptitle'}, 'বকেয়া তালিকা'), table(['রোগী', 'সেন্টার', 'ফি', 'জমা', 'বকেয়া', ''], r.dues.map(x => [x.name + (x.phone ? ' (' + x.phone + ')' : ''), x.branch, tk(x.fee), tk(x.paid), tk(x.due),
-        x.phone ? h('a', {class: 'btn sm b3', target: '_blank', rel: 'noopener', href: 'https://wa.me/88' + x.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(x.name + ', আপনার থেরাপির ' + x.due + ' টাকা বকেয়া আছে। — ' + PC.site.siteName)}, 'রিমাইন্ডার') : '—'])));
+        x.phone ? h('a', {class: 'btn sm b3', target: '_blank', rel: 'noopener', href: 'https://wa.me/' + PC.waNum(x.phone) + '?text=' + encodeURIComponent(x.name + ', আপনার থেরাপির ' + x.due + ' টাকা বকেয়া আছে। — ' + PC.site.siteName)}, 'রিমাইন্ডার') : '—'])));
       if (r.therapists.length) res.append(h('h4', {class: 'ptitle'}, 'থেরাপিস্ট পারফরম্যান্স'), table(['থেরাপিস্ট', 'সেন্টার', 'সম্পন্ন সেশন'], r.therapists.map(x => [x.name, x.branch, tk(x.complete)])));
       res.append(h('div', {class: 'row noprint'}, btn('CSV', () => csv('dashboard-' + (f || 'all'), [['সেন্টার', 'আয়', 'খরচ', 'নিট', 'সম্পন্ন', 'অনুপস্থিত', 'বকেয়া']].concat(r.branches.map(x => [x.branch, x.income, x.expense, x.income - x.expense, x.complete, x.absent, x.due]))), 'sm'), btn('🖨 প্রিন্ট / PDF', () => window.print(), 'sm')));
     }
@@ -106,7 +106,7 @@
       table(['জমার সময়', 'ধরন', 'রোগী', 'তথ্য', 'অবস্থা', ''], list.map(x => { const c = x.type === 'Consult';
         return [new Date(x.created_at).toLocaleString('bn-BD', {timeZone: PC.C.tz, dateStyle: 'short', timeStyle: 'short'}), c ? '💬 কনসাল্ট' : '📅 অ্যাপয়েন্টমেন্ট', x.name + ' (' + x.phone + ')',
           c ? [x.method + ' | ' + x.sender, h('br'), 'TrxID: ' + x.trx + ' | ' + tk(x.amount) + ' ৳', h('br'), x.problem] : [x.branch + ' | ' + (x.date || '') + ' ' + (x.time || ''), h('br'), x.problem], x.status,
-          h('span', {}, h('a', {class: 'btn sm b3', href: 'https://wa.me/88' + String(x.phone).replace(/\D/g, ''), target: '_blank', rel: 'noopener'}, 'WhatsApp'),
+          h('span', {}, h('a', {class: 'btn sm b3', href: 'https://wa.me/' + PC.waNum(x.phone), target: '_blank', rel: 'noopener'}, 'WhatsApp'),
             adm && x.status === 'Pending' ? set(x, c ? 'Paid' : 'Confirmed', c ? 'পেমেন্ট ঠিক' : 'নিশ্চিত', 'bg') : null, adm && !['Done', 'Rejected'].includes(x.status) ? [set(x, 'Done', 'সম্পন্ন'), set(x, 'Rejected', 'বাতিল', 'br')] : null)]; }), 'কোনো বুকিং নেই'));
   };
 

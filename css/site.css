@@ -87,7 +87,7 @@ footer{background:var(--navy);color:#cfe3ee;padding:44px 0 40px}footer h3{color:
 #ld{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#0e9aa7,#ff7a59);z-index:2000;transition:width .4s,opacity .3s}
 
 @media(max-width:860px){section{padding:48px 0}.hg,.fg,.abt{grid-template-columns:1fr}.doc{order:-1;width:min(300px,86%)}.abt img{order:-1}
-  nav.menu{overflow-x:auto;max-width:62vw;gap:14px;scrollbar-width:none}nav.menu a{white-space:nowrap}.dc{grid-template-columns:1fr;text-align:center}}
+  nav.menu{overflow-x:auto;max-width:62vw;gap:14px;scrollbar-width:none}nav.menu a{white-space:nowrap}nav.menu a.btn{position:sticky;right:0;flex:none}.dc{grid-template-columns:1fr;text-align:center}}
 
 /* Blogger পোস্ট (পরামর্শ) */
 .art{padding:0;overflow:hidden}.art .tm{aspect-ratio:16/10;background:var(--ice2);display:block;overflow:hidden}.art .tm img{width:100%;height:100%;object-fit:cover}

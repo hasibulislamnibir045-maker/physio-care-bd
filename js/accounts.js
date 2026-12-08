@@ -26,6 +26,7 @@
     async (v, c) => {
       if (!v.name || v.phone.replace(/\D/g, '').length < 10 || v.pw.length < 6) return alert('নাম, সঠিক মোবাইল ও ৬+ অক্ষরের পাসওয়ার্ড দিন');
       if (v.role !== 'admin' && !v.branch) return alert('সেন্টার বাছুন');
+      const em = v.email ? v.email.toLowerCase() : phoneEmail(v.phone);
       const r = await sb.rpc('admin_create_user', {p_name: v.name, p_phone: v.phone, p_login: em, p_email: v.email || null, p_role: v.role, p_branch: v.branch || null, p_des: v.des || null, p_pass: v.pw});
       if (PC.fail(r.error)) return;
       c(); toast('✅ অ্যাকাউন্ট তৈরি হয়েছে'); load();

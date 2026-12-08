@@ -166,7 +166,7 @@
   function spy() {
     if (!('IntersectionObserver' in window)) return;
     const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-40% 0px -55% 0px'});
-    ['about', 'machines', 'centres', 'articles', 'team', 'videos', 'reviews'].forEach(i => $(i) && o.observe($(i)));
+    ['about', 'daily', 'machines', 'centres', 'team', 'videos', 'reviews'].forEach(i => $(i) && o.observe($(i)));
   }
 
   boot();

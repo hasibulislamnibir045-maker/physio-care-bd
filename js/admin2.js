@@ -77,7 +77,7 @@
   /* ---------- লাইভ ডিউটি বোর্ড (৫ সেকেন্ডে আপডেট) ---------- */
   mod.duty = async box => {
     const grid = h('div', {class: 'grid'}); let first = true, sig = '', lastAt = 0; const seen = {};
-    box.replaceChildren(h('p', {class: 'sub'}, 'কেউ "ডিউটি শুরু" চাপলেই এখানে দেখা যাবে। শেষ হলে অনুমোদন দিয়ে দিন গণনা করুন।'), grid, grid.append(skeleton()) || '');
+    box.replaceChildren(h('p', {class: 'sub'}, 'কেউ "ডিউটি শুরু" চাপলেই এখানে দেখা যাবে। শেষ হলে অনুমোদন দিয়ে দিন গণনা করুন।'), grid); grid.append(skeleton());
     const hours = t => t && t.start_at ? ((t.end_at ? +new Date(t.end_at) : Date.now()) - +new Date(t.start_at)) / 36e5 : 0;
     function draw(ps, L) {
       grid.replaceChildren(...(ps.length ? ps : []).map(p => {
