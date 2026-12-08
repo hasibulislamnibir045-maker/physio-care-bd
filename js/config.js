@@ -5,6 +5,7 @@ window.PC_CONFIG = {
   portalUrl: '', // Blogger থেকে পোর্টালের লিংক: যেমন 'https://আপনার-সাইট.vercel.app/portal.html' (ফাঁকা থাকলে টেমপ্লেটের লিংকই থাকবে)
   bucket: 'media',
   tz: 'Asia/Dhaka',
+  statBase: {patients: 80000, recovered: 75500}, // ওয়েবসাইটের স্থির শুরুর সংখ্যা; নতুন রোগী/রিকভারি এর সাথে যোগ হয়
   dayHours: 8,
   defaults: {
     siteName: 'ফিজিও কেয়ার বাংলাদেশ',

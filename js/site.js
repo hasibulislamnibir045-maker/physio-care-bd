@@ -112,10 +112,10 @@
     list.forEach(x => put('rg', h('div', {class: 'card rvw'}, h('div', {class: 'stars'}, '★'.repeat(x.rating) + '☆'.repeat(5 - x.rating)), h('p', {}, '“' + x.text + '”'), h('b', {}, x.name))));
   }
 
-  /* সংখ্যায় আমরা: রোগী ও রিকভারি = হাতে লেখা n + নতুন যোগ হওয়া; বাকিগুলো ডাটাবেসের আসল সংখ্যা (না এলে n) */
+  /* সংখ্যায় আমরা: রোগী ও রিকভারি = config.js-এর statBase + নতুন যোগ হওয়া; বাকিগুলো ডাটাবেসের আসল সংখ্যা (না এলে n) */
   function stats(S, real, added) {
     const list = S.stats || []; if (!list.length) return hide('stats'); const els = [];
-    list.forEach(s => { if (s.k === 'patients' || s.k === 'recovered') s.n = (+s.n || 0) + (+(added || {})[s.k] || 0);
+    list.forEach(s => { if (s.k === 'patients' || s.k === 'recovered') s.n = PC.C.statBase[s.k] + (+(added || {})[s.k] || 0);
       else if (s.k && real && real[s.k] != null && +real[s.k] > 0) s.n = +real[s.k];
       const b = h('b', {}, tk(0) + (s.suf || '')); put('sg', h('div', {class: 'msc'}, b, h('span', {}, s.l))); els.push([b, s]); });
     const run = () => els.forEach(([el, s]) => { const to = +s.n || 0; let t0; const step = t => { t0 = t0 || t; const p = Math.min(1, (t - t0) / 1600); el.textContent = tk(Math.round(to * (1 - Math.pow(1 - p, 3)))) + (s.suf || ''); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
